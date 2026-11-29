@@ -1,0 +1,10 @@
+AURION — Archivo del Equilibrio
+Versión visible: V2.5V
+Identificador de compilación: 2.5.1
+Fecha: 2026-11-29
+
+Edición local ampliada: biblioteca multimedia local-first, respaldo ZIP de binarios, mejoras de recuperación, navegación y PWA. IA y Supabase permanecen desconectados por decisión del propietario.
+
+Idioma de interfaz: español; sin selector parcial.
+Traducciones ES/EN: módulo editorial opcional, no selector de interfaz.
+Revisión de interfaz: selector bilingüe incompleto retirado.

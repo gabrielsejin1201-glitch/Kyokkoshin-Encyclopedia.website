@@ -1,0 +1,44 @@
+{
+  "id": "./",
+  "name": "AURION — Archivo del Equilibrio",
+  "short_name": "AURION",
+  "description": "Enciclopedia, investigación y archivo interactivo del universo Kyokkōshin.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "background_color": "#090a0d",
+  "theme_color": "#090a0d",
+  "orientation": "any",
+  "lang": "es",
+  "categories": [
+    "education",
+    "reference",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "assets/aurion-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/aurion-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/aurion-logo-symbol.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "version": "2.5V"
+}
