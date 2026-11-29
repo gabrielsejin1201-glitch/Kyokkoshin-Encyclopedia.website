@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">AURION — Archivo del Equilibrio</title>
+  <desc id="desc">Logotipo horizontal de AURION con emblema cósmico de anillos, engranajes y geometría celestial.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5ce"/><stop offset=".5" stop-color="#d5b76b"/><stop offset="1" stop-color="#987a3e"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a6b7ca"/></linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="#0a101a"/>
+  <g transform="translate(174 180) scale(.66)">
+    <circle r="188" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <circle r="174" fill="none" stroke="#7d8da1" stroke-width="2"/>
+    <ellipse rx="144" ry="72" transform="rotate(-38)" fill="none" stroke="url(#silver)" stroke-width="3"/>
+    <ellipse rx="144" ry="72" transform="rotate(38)" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <circle r="132" fill="none" stroke="url(#silver)" stroke-width="2.5"/>
+    <g fill="none" stroke="url(#gold)" stroke-width="8">
+      <path d="M0-207V-191 M0 207V191 M207 0H191 M-207 0H-191"/>
+      <path d="M146-146L135-135 M-146-146L-135-135 M146 146L135 135 M-146 146L-135 135"/>
+    </g>
+    <circle r="69" fill="#0a101a" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M0-66 L14-17 L66 0 L14 17 L0 66 L-14 17 L-66 0 L-14-17 Z" fill="url(#gold)" stroke="#fff6d5" stroke-width="2"/>
+    <circle r="13" fill="#fff9e6" stroke="#c9a95f" stroke-width="3"/>
+    <g fill="#fff2c7"><circle cy="-132" r="8"/><circle cy="132" r="8"/><circle cx="-132" r="0"/></g>
+  </g>
+  <text x="360" y="183" fill="url(#gold)" font-family="Georgia,serif" font-size="112" letter-spacing="10">AURION</text>
+  <text x="370" y="245" fill="url(#silver)" font-family="Georgia,serif" font-size="32" letter-spacing="8">ARCHIVO DEL EQUILIBRIO</text>
+  <path d="M370 275H1080" stroke="#4c5d72" stroke-width="2"/>
+  <text x="370" y="315" fill="#8998aa" font-family="Georgia,serif" font-size="19" letter-spacing="5">CONOCIMIENTO · EQUILIBRIO · EXPLORACIÓN</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">AURION — símbolo del Archivo del Equilibrio</title>
+  <desc id="desc">Emblema cósmico futurista de anillos orbitales, engranajes y geometría celestial.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8dc"/>
+      <stop offset="0.42" stop-color="#d4b76b"/>
+      <stop offset="1" stop-color="#8c7137"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9fb0c4"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#fffef7"/>
+      <stop offset="0.28" stop-color="#e4d39c"/>
+      <stop offset="0.65" stop-color="#b1934f"/>
+      <stop offset="1" stop-color="#574526"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#0a101a" stroke="#293648" stroke-width="3"/>
+  <circle cx="256" cy="256" r="213" fill="none" stroke="#28384a" stroke-width="2"/>
+  <!-- Gear-like outer corona -->
+  <g transform="translate(256 256)" fill="none" stroke="url(#metal)" stroke-linecap="square">
+    <circle r="188" stroke-width="5"/>
+    <circle r="174" stroke-width="1.5" opacity=".75"/>
+    <g stroke-width="9">
+      <path d="M0-207V-191 M0 207V191 M207 0H191 M-207 0H-191"/>
+      <path d="M146-146L135-135 M-146-146L-135-135 M146 146L135 135 M-146 146L-135 135"/>
+    </g>
+    <g stroke-width="4" opacity=".88">
+      <path d="M0-195V-183 M0 195V183 M195 0H183 M-195 0H-183" transform="rotate(15)"/>
+      <path d="M0-195V-183 M0 195V183 M195 0H183 M-195 0H-183" transform="rotate(30)"/>
+      <path d="M0-195V-183 M0 195V183 M195 0H183 M-195 0H-183" transform="rotate(45)"/>
+      <path d="M0-195V-183 M0 195V183 M195 0H183 M-195 0H-183" transform="rotate(60)"/>
+      <path d="M0-195V-183 M0 195V183 M195 0H183 M-195 0H-183" transform="rotate(75)"/>
+      <path d="M0-195V-183 M0 195V183 M195 0H183 M-195 0H-183" transform="rotate(90)"/>
+    </g>
+  </g>
+  <!-- Interlaced celestial orbits -->
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="256" cy="256" rx="144" ry="72" transform="rotate(-38 256 256)" stroke="url(#silver)" stroke-width="3.5" opacity=".92"/>
+    <ellipse cx="256" cy="256" rx="144" ry="72" transform="rotate(38 256 256)" stroke="url(#metal)" stroke-width="3.5" opacity=".95"/>
+    <circle cx="256" cy="256" r="132" stroke="url(#silver)" stroke-width="2.5"/>
+    <circle cx="256" cy="256" r="112" stroke="#60758b" stroke-width="1.5" stroke-dasharray="3 9" opacity=".9"/>
+  </g>
+  <!-- Orbital points -->
+  <g filter="url(#glow)">
+    <circle cx="256" cy="124" r="8" fill="#fff8df" stroke="url(#metal)" stroke-width="2"/>
+    <circle cx="256" cy="388" r="8" fill="#fff8df" stroke="url(#metal)" stroke-width="2"/>
+    <circle cx="124" cy="256" r="8" fill="#eaf2ff" stroke="url(#silver)" stroke-width="2"/>
+    <circle cx="388" cy="256" r="8" fill="#eaf2ff" stroke="url(#silver)" stroke-width="2"/>
+    <circle cx="162" cy="162" r="5" fill="#f6e6b8"/>
+    <circle cx="350" cy="162" r="5" fill="#f6e6b8"/>
+    <circle cx="162" cy="350" r="5" fill="#f6e6b8"/>
+    <circle cx="350" cy="350" r="5" fill="#f6e6b8"/>
+  </g>
+  <!-- Central celestial compass / equilibrium star -->
+  <g filter="url(#glow)">
+    <circle cx="256" cy="256" r="69" fill="#0a101a" stroke="url(#metal)" stroke-width="4"/>
+    <circle cx="256" cy="256" r="55" fill="none" stroke="url(#silver)" stroke-width="1.5" opacity=".85"/>
+    <path d="M256 190 L270 239 L322 256 L270 273 L256 322 L242 273 L190 256 L242 239 Z" fill="url(#core)" stroke="#fff6d5" stroke-width="2.2"/>
+    <path d="M256 207 L263 248 L305 256 L263 264 L256 305 L249 264 L207 256 L249 248 Z" fill="#0b1421" stroke="#f8e9ba" stroke-width="1.5"/>
+    <circle cx="256" cy="256" r="13" fill="#fff9e6" stroke="#c9a95f" stroke-width="3"/>
+  </g>
+  <!-- Fine compass axis marks -->
+  <g stroke="url(#silver)" stroke-width="2" opacity=".85">
+    <path d="M256 32V75 M256 437V480 M32 256H75 M437 256H480"/>
+  </g>
+</svg>
