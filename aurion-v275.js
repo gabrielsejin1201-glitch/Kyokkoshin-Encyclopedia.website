@@ -194,7 +194,9 @@
   }
 
   function setVersionStamp(){
-    document.documentElement.dataset.aurionVersion='3.0.0';
+    // La marca del documento usa un atributo distinto al de la etiqueta visible.
+    // Así el selector [data-aurion-version] nunca incluye <html> y no borra el documento.
+    document.documentElement.dataset.aurionBuild='3.0.0';
     document.querySelectorAll('[data-aurion-version]').forEach(x=>x.textContent='V3.0.0');
   }
   bindApp();setVersionStamp();

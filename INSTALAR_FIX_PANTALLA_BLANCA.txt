@@ -1,0 +1,25 @@
+AURION — CORRECCIÓN DE PANTALLA BLANCA
+
+CAUSA CORREGIDA
+El módulo aurion-v275.js marcaba <html> con data-aurion-version y luego aplicaba
+textContent a todos los elementos con ese atributo. Eso incluía la raíz <html>
+y eliminaba su <head> y <body>, dejando únicamente V3.0.0.
+
+ARCHIVOS
+- aurion-v275.js: corregido para usar data-aurion-build en la raíz, sin incluirla
+en el selector de la etiqueta visible.
+- sw.js: identificador de caché actualizado para que el navegador instale la
+versión corregida y descarte la caché anterior.
+- aurion-core.css: se restaura el recurso que index.html ya referencia y que
+faltaba en el repositorio publicado.
+
+INSTALACIÓN
+1. Haz una copia de seguridad de los archivos actuales en GitHub.
+2. Extrae este ZIP.
+3. Reemplaza aurion-v275.js y sw.js en la raíz del repositorio.
+4. Añade aurion-core.css también en la raíz del repositorio.
+5. Guarda los cambios y espera a que GitHub Pages termine el despliegue.
+6. Cierra las pestañas abiertas de AURION y vuelve a abrir el sitio con Ctrl+F5.
+
+No reemplaces index.html, app.js ni data.js. No ejecutes migraciones de Supabase.
+No se modifican capítulos, preferencias ni almacenamiento local.

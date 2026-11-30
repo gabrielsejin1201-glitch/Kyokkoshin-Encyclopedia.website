@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v30-recovery-20261130-r4';
+const CACHE = 'aurion-archive-v30-recovery-20261130-r5-version-stamp-fix';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",
