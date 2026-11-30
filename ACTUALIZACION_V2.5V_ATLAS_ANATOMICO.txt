@@ -1,0 +1,34 @@
+AURION V2.5V — Actualización focal del Atlas Anatómico-Energético
+
+OBJETIVO
+Ampliar únicamente el Atlas Anatómico-Energético, conservando la silueta seleccionable, los expedientes anatómicos, las capas energéticas y las demás funciones actuales de AURION. Esta entrega se basa en la secuencia de actualizaciones V2.5V entregadas anteriormente para no revertir sus cambios.
+
+INCLUYE
+- Cuatro fichas anatómicas didácticas: sistema óseo, muscular, nervioso y circulatorio.
+- Ilustraciones vectoriales SVG para cada sistema.
+- Pestañas para consultar estructuras principales, funciones, organización y datos generales.
+- Visor anatómico esquemático por capas, con rotación horizontal e inclinación.
+- Controles para activar o desactivar cada capa y restablecer la vista.
+- Diseño adaptable a escritorio, tableta y móvil, con respeto a movimiento reducido.
+
+ARCHIVOS
+- atlas-anatomico-expansion.js (nuevo): fichas, ilustraciones y controles interactivos.
+- atlas-anatomico-expansion.css (nuevo): estilos de la ampliación.
+- index.html (reemplazar): incorpora las referencias al nuevo CSS y JavaScript y conserva los cambios de las actualizaciones previas.
+- sw.js (reemplazar): precarga los nuevos recursos y cambia el identificador de caché.
+- Este archivo de instrucciones.
+
+INSTALACIÓN
+1. Descomprime el ZIP en la raíz del repositorio de AURION.
+2. Agrega los dos archivos nuevos en la raíz.
+3. Reemplaza index.html y sw.js por los incluidos.
+4. Haz Commit changes en la rama main.
+5. Cuando GitHub Pages termine de publicar, abre AURION y recarga con Ctrl + F5.
+
+NO REQUIERE
+- No requiere SQL ni cambios en Supabase.
+- No reemplaza app.js, universal-editor.js, asset-manager.js ni supabase-bridge.js.
+- No necesita bibliotecas externas, WebGL ni claves de API.
+
+PRECISIÓN
+Las ilustraciones son esquemas vectoriales didácticos, no láminas clínicas detalladas. El visor aplica perspectiva interactiva a capas SVG; no es una malla anatómica tridimensional a escala ni una herramienta de diagnóstico. La información anatómica es general y no modifica el canon de Kyokkōshin ni atribuye energías ficticias a regiones corporales.

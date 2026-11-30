@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-gallery-justify-admin-20261130-indexeddb-circuit-atlas';
+const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-gallery-justify-admin-20261130-indexeddb-circuit-atlas-anatomy-expansion-r1';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",
@@ -13,11 +13,13 @@ const ASSETS = [
   "./aurion-responsive-fix.css",
   "./aurion-compact-layout.css",
   "./aurion-gallery-admin.css",
+  "./atlas-anatomico-expansion.css",
   "./archive-knowledge-v2.css",
   "./editorial-assistant.css",
   "./data.js",
   "./editorial.js",
   "./app.js",
+  "./atlas-anatomico-expansion.js",
   "./universal-editor.js",
   "./development-core.js",
   "./asset-manager.js",
