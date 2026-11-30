@@ -1,0 +1,11 @@
+AURION — RESTABLECER CACHÉ DEL NAVEGADOR
+
+1. Sube aurion-restablecer-cache.html a la raíz del repositorio GitHub (junto a index.html).
+2. Guarda el cambio y espera a que GitHub Pages publique el nuevo archivo.
+3. Abre esta dirección en Edge:
+   https://gabrielsejin1201-glitch.github.io/Kyokkoshin-Encyclopedia.website/aurion-restablecer-cache.html
+4. La página retirará los Service Workers y cachés del sitio y te redirigirá al inicio con una URL nueva.
+5. Comprueba si AURION vuelve a mostrar su pantalla de inicio.
+
+Este archivo NO borra localStorage, sessionStorage, archivos de usuario, datos editoriales ni datos de Supabase.
+Después de comprobar que el sitio inicia, puedes borrar aurion-restablecer-cache.html del repositorio.
