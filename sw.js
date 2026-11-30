@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v275-spanish-ui-20261130b-network-atlas-r1';
+const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-gallery-justify-admin-20261130-indexeddb-circuit-atlas-anatomy-expansion-r1';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",
@@ -14,7 +14,6 @@ const ASSETS = [
   "./aurion-compact-layout.css",
   "./aurion-gallery-admin.css",
   "./atlas-anatomico-expansion.css",
-  "./aurion-v275.css",
   "./archive-knowledge-v2.css",
   "./editorial-assistant.css",
   "./data.js",
@@ -39,7 +38,6 @@ const ASSETS = [
   "./aurion-lote06.js",
   "./aurion-lote07.js",
   "./aurion-lote08.js",
-  "./aurion-v275.js",
   "./archive-knowledge-v2.js",
   "./manifest.webmanifest",
   "./assets/aurion-logo-symbol.svg",
@@ -50,7 +48,6 @@ const ASSETS = [
   "./POLITICA_COSTE_CERO_AURION.md",
   "./PENDIENTES.md",
   "./VERSION.txt",
-  "./ACTUALIZACION_V2.7.5.md",
   "./AI_CONNECT_SETUP.md",
   "./supabase/migrations/20261129_ai_usage_guardrails.sql",
   "./supabase/migration_v3_ai_guardrails.sql",
@@ -128,7 +125,7 @@ self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(async cache => {
     const results = await Promise.allSettled(ASSETS.map(url => cache.add(url)));
     const failed = results.filter(x => x.status === 'rejected').length;
-    if (failed) console.warn(`V2.7.5 cache: ${failed} recursos no pudieron precargarse.`);
+    if (failed) console.warn(`V2.5V cache: ${failed} recursos no pudieron precargarse.`);
   }));
   self.skipWaiting();
 });

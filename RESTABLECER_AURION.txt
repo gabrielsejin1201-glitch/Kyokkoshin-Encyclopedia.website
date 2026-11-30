@@ -1,0 +1,22 @@
+AURION — PARCHE DE RECUPERACIÓN
+
+Este parche revierte únicamente el arranque de la web a la última copia funcional V2.5V conocida.
+
+ARCHIVOS INCLUIDOS (reemplazar en la raíz del repositorio):
+- index.html
+- app.js
+- sw.js
+- manifest.webmanifest
+
+No borres ni reemplaces otros archivos. Los archivos auxiliares V2.7.5 pueden permanecer en el repositorio: la página restaurada dejará de cargarlos.
+
+PASOS:
+1. Descomprime este ZIP.
+2. Copia esos cuatro archivos a la raíz del repositorio y acepta reemplazarlos.
+3. Haz commit en la rama main.
+4. Cuando GitHub Pages publique el cambio, abre la página y presiona Ctrl+F5.
+5. Si usas la web instalada como aplicación, ciérrala completamente y vuelve a abrirla después de recargar la web.
+
+No ejecutar SQL ni modificar Supabase. Los datos locales y los registros de Supabase no se borran con este parche.
+
+Esta es una reversión temporal para recuperar el sitio. La ampliación V2.7.5 debe revisarse y volver a integrarse con pruebas reales del navegador antes de reinstalarla.
