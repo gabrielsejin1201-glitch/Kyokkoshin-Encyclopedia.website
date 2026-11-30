@@ -194,10 +194,17 @@
   }
 
   function setVersionStamp(){
-    // La marca del documento usa un atributo distinto al de la etiqueta visible.
-    // Así el selector [data-aurion-version] nunca incluye <html> y no borra el documento.
-    document.documentElement.dataset.aurionBuild='3.0.0';
-    document.querySelectorAll('[data-aurion-version]').forEach(x=>x.textContent='V3.0.0');
+    // Guardia permanente: <html> nunca puede ser una etiqueta de versión visible.
+    // Si una actualización futura añade por error el atributo al root, se retira
+    // ANTES de consultar [data-aurion-version], para impedir que textContent
+    // reemplace y destruya head, body y todos los módulos de AURION.
+    const root=document.documentElement;
+    if(!root)return;
+    root.removeAttribute('data-aurion-version');
+    root.dataset.aurionBuild='3.0.0';
+    document.querySelectorAll('[data-aurion-version]').forEach(node=>{
+      if(node!==root)node.textContent='V3.0.0';
+    });
   }
   bindApp();setVersionStamp();
   const pageRoot=$('#pageContainer');

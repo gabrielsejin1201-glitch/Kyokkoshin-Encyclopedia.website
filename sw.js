@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v30-recovery-20261130-r5-version-stamp-fix';
+const CACHE = 'aurion-archive-v30-anatomy-volume-r6-dom-guard';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",
@@ -14,6 +14,7 @@ const ASSETS = [
   "./aurion-compact-layout.css",
   "./aurion-gallery-admin.css",
   "./atlas-anatomico-expansion.css",
+  "./aurion-3d-model.css",
   "./aurion-atlas-center.css",
   "./aurion-core.css",
   "./aurion-v275.css",
@@ -23,6 +24,7 @@ const ASSETS = [
   "./editorial.js",
   "./app.js",
   "./atlas-anatomico-expansion.js",
+  "./aurion-3d-model.js",
   "./aurion-atlas-center.js",
   "./universal-editor.js",
   "./development-core.js",
@@ -49,6 +51,8 @@ const ASSETS = [
   "./assets/aurion-wordmark.svg",
   "./assets/aurion-icon-192.png",
   "./assets/aurion-icon-512.png",
+  "./assets/models/aurion-anatomia-energia.json",
+  "./assets/models/aurion-anatomia-energia.glb",
   "./README.md",
   "./POLITICA_COSTE_CERO_AURION.md",
   "./PENDIENTES.md",

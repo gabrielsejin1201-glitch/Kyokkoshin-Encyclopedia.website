@@ -1,5 +1,11 @@
 # AURION · Preparar y conectar la capa de IA
 
+## Política vigente de AURION · presupuesto permanente de 0 COP
+
+La configuración aprobada para esta edición mantiene la IA externa **desactivada de forma permanente** y un **presupuesto permanente de 0 COP**. **No se debe desplegar** la Edge Function `editorial-assistant`, no se deben ejecutar pasos de conexión con proveedores y **no introduzcas claves de API** en AURION. El contenido técnico que sigue se conserva únicamente como antecedente de diseño y no constituye una instrucción de activación para el proyecto actual.
+
+---
+
 **Estado inicial de esta entrega:** preparada, pero bloqueada. No hay claves de proveedor en el proyecto. El presupuesto inicial es **0 COP** y las dos banderas de activación permanecen apagadas.
 
 ## Qué incluye

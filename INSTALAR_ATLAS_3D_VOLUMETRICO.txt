@@ -1,0 +1,51 @@
+AURION — ACTUALIZACIÓN DEL ATLAS ANATÓMICO-ENERGÉTICO VOLUMÉTRICO
+Versión de producto: V3.0.0 (se conserva)
+
+OBJETIVO
+Reemplaza la vista anatómica SVG por un visor WebGL de geometría volumétrica real. Integra anatomía exterior, esqueleto, musculatura, órganos, sistema nervioso y una capa energética conceptual en una misma escena 3D.
+
+ARCHIVOS DEL PAQUETE
+- index.html (reemplazar)
+- sw.js (reemplazar)
+- aurion-v275.js (reemplazar; incluye la protección permanente de la raíz HTML)
+- aurion-3d-model.js (reemplazar)
+- aurion-3d-model.css (reemplazar)
+- aurion-atlas-center.js (reemplazar; actualiza la ficha del Atlas anatómico-energético 3D)
+- assets/models/aurion-anatomia-energia.json (reemplazar)
+- assets/models/aurion-anatomia-energia.glb (reemplazar)
+- tests/aurion-document-safety.test.js (añadir)
+- tests/aurion-3d-model.integration.test.js (añadir)
+- tests/integration-static.test.js (reemplazar)
+- .github/workflows/aurion-document-safety.yml (añadir)
+- AI_CONNECT_SETUP.md (reemplazar; documenta la política vigente de IA externa desactivada y presupuesto permanente de 0 COP)
+
+INSTALACIÓN
+1. Haz una copia de seguridad del repositorio.
+2. Extrae el ZIP conservando la estructura de carpetas.
+3. Copia los archivos a la raíz del repositorio y reemplaza solo los archivos indicados.
+4. Conserva las carpetas existentes. Si no existen, crea assets/models/, tests/ y .github/workflows/.
+5. Comprueba que los archivos JSON y GLB quedan dentro de assets/models/.
+6. Guarda los cambios en la rama main.
+7. GitHub Actions ejecutará la comprobación de sintaxis y las pruebas de integridad del documento, del modelo 3D y de la integración estática.
+8. Cuando GitHub Pages termine de publicar, abre AURION con Ctrl+F5 y entra en ATLAS GENERALES > Atlas anatómico-energético 3D.
+
+USO DEL VISOR
+- Arrastra sobre el modelo para rotarlo en 360°.
+- Usa la rueda del ratón o el control de zoom para acercar y alejar.
+- Utiliza los ángulos frontal, posterior, lateral y superior.
+- Activa y desactiva las seis capas para estudiar cada conjunto por separado.
+- El botón Descargar modelo GLB obtiene el modelo tridimensional independiente.
+
+MODELO Y ALCANCE
+El conjunto contiene 287 mallas independientes y 91.068 triángulos, distribuidos entre anatomía exterior (46), esqueleto (103), músculos (66), órganos (34), sistema nervioso (15) y campo energético (23). El GLB puede abrirse en programas 3D compatibles.
+
+La anatomía es una base educativa de proporciones relativas, no un escaneo anatómico clínico. La capa energética es conceptual y no representa un sistema fisiológico medido. No utilizar el modelo para diagnóstico, mediciones clínicas o planificación médica.
+
+PROTECCIÓN DE VERSIONES
+La versión visible permanece V3.0.0. No cambiar VERSION.txt ni el manifest por esta actualización.
+La función setVersionStamp() de aurion-v275.js elimina data-aurion-version del elemento raíz <html> antes de buscar las etiquetas de versión; así evita que textContent borre el documento. Las pruebas automáticas detectan esa regresión y verifican que el visor se cargue después del módulo anatómico anterior.
+
+El flujo de GitHub Actions ejecuta las pruebas al recibir pushes y pull requests hacia main. Para hacer que GitHub impida combinar cambios cuando falle el chequeo, activa una regla de protección de la rama main y exige el chequeo llamado “integrity”.
+
+SUPABASE
+No se necesitan migraciones SQL ni cambios en Supabase para esta actualización.

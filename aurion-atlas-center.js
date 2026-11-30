@@ -5,7 +5,7 @@
   const modules = [
     {id:'cosmos',code:'AT-01',title:'Atlas cosmológico',kind:'Cosmología',desc:'Estructura del universo, existencia, dimensiones y fenómenos documentados.',scope:'Mapa conceptual y jerarquía cosmológica.',symbol:'◉'},
     {id:'atlas-expanded',code:'AT-02',title:'Atlas universal',kind:'Cartografía y capas',desc:'Registros espaciales, regiones, capas, fuentes y coordenadas verificadas.',scope:'Cartografía documental editable.',symbol:'⌖'},
-    {id:'body-atlas',code:'AT-03',title:'Atlas anatómico',kind:'Anatomía científica',desc:'Sistemas corporales, estructuras, funciones y exploración anatómica didáctica.',scope:'Atlas corporal monocromático por sistemas.',symbol:'⟐'},
+    {id:'body-atlas',code:'AT-03',title:'Atlas anatómico-energético 3D',kind:'Anatomía científica · mallas volumétricas',desc:'Modelo WebGL de cuerpo, esqueleto, músculos, órganos, sistema nervioso y campo energético conceptual, con piezas independientes.',scope:'Modelo 3D volumétrico monocromático, rotación 360° y capas separables.',symbol:'⟐'},
     {id:'atlas-studio',code:'AT-04',title:'Atlas espacial 3D',kind:'Exploración tridimensional',desc:'Nodos espaciales, relaciones, capas y navegación 3D del espacio de trabajo.',scope:'Visor espacial interactivo y registros locales.',symbol:'⌬'}
   ];
   function render(){
