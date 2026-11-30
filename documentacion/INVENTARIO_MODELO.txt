@@ -1,0 +1,12 @@
+INVENTARIO VERIFICADO DEL ARCHIVO RECIBIDO: Z-Anatomy.zip
+Tamaño ZIP: 86,734,957 bytes (aprox. 82.7 MiB)
+Entradas: 7
+
+Z-Anatomy/Anatomy-shortcuts.py  299,242 bytes
+Z-Anatomy/Anatomy_Bright.xml     47,831 bytes
+Z-Anatomy/Anatomy_Dark.xml       47,797 bytes
+Z-Anatomy/splash.png            706,133 bytes
+Z-Anatomy/Startup.blend      306,838,281 bytes (aprox. 292.7 MiB)
+Z-Anatomy/__init__.py             61,600 bytes
+
+El archivo Startup.blend está confirmado dentro del ZIP. No se inspeccionó la geometría interna del proyecto Blender en este proceso.
