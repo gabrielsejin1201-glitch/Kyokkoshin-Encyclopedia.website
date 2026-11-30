@@ -58,9 +58,9 @@ test('las ocho imágenes de personaje están presentes y Dream Catcher usa lienz
   assert.equal(size, '640x800');
 });
 
-test('la caché de aplicación se renueva con la entrega V2.5V reforzada', () => {
+test('la caché de aplicación se renueva con la entrega V3.0.0 integrada', () => {
   const sw = read('sw.js');
-  assert.match(sw, /aurion-archive-v275-spanish-ui-20261130b-network-atlas-r1/);
+  assert.match(sw, /aurion-archive-v30-core-integrated-atlas-center-20261130-r2/);
   assert.ok(sw.includes('MATRIZ_100_REQUISITOS_RECONSTRUIDA.md'));
   assert.ok(sw.includes('AURION_V2.5V_QA.md')); // añadido al precache final
   assert.ok(sw.includes('docs/historial/informes-lotes/LOTE_03_RESULTADOS.md') === false);
@@ -195,10 +195,10 @@ test('la migración IA limita reservas por propietario, día y presupuesto mensu
   assert.doesNotMatch(sql, /grant .* to anon/i);
 });
 
-test('la guía IA advierte que las claves van en secretos de Supabase y que el gasto parte en cero', () => {
+test('la guía IA mantiene el presupuesto permanente en cero y bloquea el despliegue externo', () => {
   const guide = read('AI_CONNECT_SETUP.md');
-  assert.match(guide, /Nunca pegues la clave del proveedor/);
-  assert.match(guide, /AI_BUDGET_COP/);
+  assert.match(guide, /presupuesto permanente de 0 COP/i);
+  assert.match(guide, /no se debe desplegar/i);
   assert.match(guide, /AI_FEATURE_ENABLED/);
-  assert.match(guide, /0 COP/);
+  assert.match(guide, /no introduzcas claves/i);
 });

@@ -5,23 +5,23 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 
-test('la edición visible y la caché PWA identifican AURION V2.5V', () => {
+test('la edición visible y la caché PWA identifican AURION V3.0.0', () => {
   const html = read('index.html');
   const version = read('VERSION.txt');
   const app = read('app.js');
   const sw = read('sw.js');
-  assert.match(html, /V2\.7\.5/);
-  assert.match(version, /Versión visible: V2\.7\.5/);
-  assert.match(app, /EDICIÓN ACTUAL · 2\.7\.5/);
-  assert.match(app, /SISTEMA DOCUMENTAL · EDICIÓN 2\.7\.5/);
+  assert.match(html, /V3\.0\.0/);
+  assert.match(version, /Versión visible: V3\.0\.0/);
+  assert.match(app, /EDICIÓN ACTUAL · 3\.0\.0/);
+  assert.match(app, /SISTEMA DOCUMENTAL · EDICIÓN 3\.0\.0/);
   assert.doesNotMatch(app, /SISTEMA DOCUMENTAL · EDICIÓN 2\.2/);
-  assert.match(sw, /aurion-archive-v275-spanish-ui/);
+  assert.match(sw, /aurion-archive-v30-core-integrated-atlas-center/);
   assert.match(sw, /\.\/media-backup\.js/);
 });
 
 test('la consola de inteligencia no muestra la etiqueta V1', () => {
   const ai = read('editorial-assistant.js');
-  assert.match(ai, /AURION INTELLIGENCE LAYER · V2\.5V/);
+  assert.match(ai, /AURION INTELLIGENCE LAYER · V3\.0\.0/);
   assert.doesNotMatch(ai, /AURION INTELLIGENCE LAYER · V1/);
 });
 

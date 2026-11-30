@@ -93,14 +93,16 @@ test('el simulador usa un analizador matemático acotado y calcula sqrt(81)+π',
   assert.ok(Math.abs(Number(result) - (9 + Math.PI)) < 0.001, `resultado inesperado: ${result}`);
 });
 
-test('la navegación principal expone los seis módulos base y la versión 2.5V', () => {
+test('la navegación principal expone los módulos base y la versión 3.0.0', () => {
   const html = read('index.html');
   const app = read('app.js');
-  for (const page of ['research-center', 'atlas-expanded', 'civilizations', 'simulators', 'museum', 'admin-center']) {
+  for (const page of ['research-center', 'atlas-center', 'civilizations', 'simulators', 'museum', 'admin-center']) {
     assert.match(html, new RegExp(`data-page="${page}"`));
     assert.ok(app.includes(`'${page}'`));
   }
-  assert.match(html, /<strong>AURION<\/strong>[\s\S]*ARCHIVO DEL EQUILIBRIO[\s\S]*V2\.7\.5/);
+  const atlasCenter = read('aurion-atlas-center.js');
+  for (const route of ['cosmos', 'atlas-expanded', 'body-atlas', 'atlas-studio']) assert.ok(atlasCenter.includes(`id:'${route}'`), `el centro conserva el módulo ${route}`);
+  assert.match(html, /<strong>AURION<\/strong>[\s\S]*ARCHIVO DEL EQUILIBRIO[\s\S]*V3\.0\.0/);
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.name, 'AURION — Archivo del Equilibrio');
   assert.equal(manifest.short_name, 'AURION');
@@ -111,7 +113,7 @@ test('el service worker solo referencia recursos existentes para la versión nue
   const refs = [...sw.matchAll(/"(\.\/[^" ]+)"/g)].map(match => match[1]);
   const missing = refs.filter(ref => !fs.existsSync(path.join(root, ref.replace(/^\.\//, ''))));
   assert.deepEqual(missing, []);
-  assert.match(sw, /aurion-archive-v275-spanish-ui-20261130b-network-atlas-r1/);
+  assert.match(sw, /aurion-archive-v30-core-integrated-atlas-center-20261130-r2/);
 });
 
 

@@ -8,10 +8,11 @@ const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 
 test('Lote 06 conecta los tres departamentos y sus recursos', () => {
   const html=read('index.html'),app=read('app.js'),sw=read('sw.js');
-  for(const page of ['atlas-studio','energy-studio','battle-studio']) {
+  for(const page of ['energy-studio','battle-studio']) {
     assert.match(html,new RegExp(`data-page="${page}"`));
     assert.match(app,new RegExp(`'${page}'`));
   }
+  assert.match(read('aurion-atlas-center.js'), /id:'atlas-studio'/);
   assert.match(html,/aurion-lote06\.js/);
   assert.match(html,/aurion-lote06\.css/);
   assert.match(sw,/aurion-lote06\.js/);
