@@ -1,0 +1,28 @@
+name: AURION document and 3D integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install image test dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Check JavaScript syntax
+        run: |
+          node --check aurion-v275.js
+          node --check aurion-3d-model.js
+          node --check sw.js
+      - name: Run AURION regression tests
+        run: node --test tests/aurion-document-safety.test.js tests/aurion-3d-model.integration.test.js tests/integration-static.test.js
