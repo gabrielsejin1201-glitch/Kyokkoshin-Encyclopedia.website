@@ -1,26 +1,39 @@
-AURION V2.5V — ACTUALIZACIÓN DE ORGANIZACIÓN
+AURION · ACTUALIZACIÓN DEL CENTRO UNIFICADO DE ATLAS
 
-ESTE ZIP NO ES EL SITIO COMPLETO. SOLO CONTIENE LOS ARCHIVOS QUE DEBES AÑADIR O REEMPLAZAR.
+ARCHIVOS PARA LA WEB (copiar en la raíz del repositorio y reemplazar los existentes):
+- index.html
+- app.js
+- sw.js
+- aurion-atlas-center.css (archivo nuevo)
+- aurion-atlas-center.js (archivo nuevo)
 
-1) Haz una copia de seguridad de tu repositorio.
-2) Extrae este ZIP en la raíz de tu proyecto AURION, conservando las carpetas.
-3) Acepta reemplazar únicamente los archivos incluidos.
-4) Abre Supabase → SQL Editor y ejecuta una sola vez:
-   supabase/migration_v25_media_folders.sql
-5) Espera a que GitHub Pages publique y abre AURION con Ctrl + F5.
-6) Entra en Mis archivos y recursos → Carpetas independientes y crea una carpeta de prueba.
-7) Comprueba la guía integrada desde el botón «Guía admin».
+ARCHIVOS DE PRUEBAS (opcionales; conservar dentro de la carpeta tests/):
+- tests/lot06-studio.test.js
+- tests/v2-modules.test.js
+- tests/version-consolidation-v220.test.js
+- tests/integration-static.test.js
 
-ARCHIVOS QUE REEMPLAZA:
-index.html, app.js, styles.css, asset-manager.js, supabase-bridge.js, sw.js y aurion-public-supabase.js.
+INSTALACIÓN:
+1. Descarga el ZIP y extrae su contenido.
+2. Haz una copia de seguridad de index.html, app.js y sw.js.
+3. Copia los cinco archivos de la sección principal en la raíz del repositorio GitHub, reemplazando los existentes cuando corresponda.
+4. Si deseas conservar la suite automatizada actualizada, copia también los cuatro tests a la carpeta tests/.
+5. Confirma los cambios y espera a que GitHub Pages despliegue la actualización.
+6. Abre AURION y recarga la página. El Service Worker usa una nueva clave de caché para que se descarguen los archivos actualizados.
 
-ARCHIVOS NUEVOS:
-supabase/migration_v25_media_folders.sql
-GUIA_ADMINISTRADOR_V2.5V.md
-ACTUALIZACION_V2.5V_ORGANIZACION.md
+No ejecutar migraciones SQL ni reemplazar el resto de los archivos del proyecto.
 
-IMPORTANTE:
-- Mantiene AURION V2.5V.
-- No reemplaza libros, capítulos, datos ni imágenes existentes.
-- No vuelvas a ejecutar las migraciones anteriores; ejecuta solo la nueva migración de carpetas.
-- No se activa IA, ni se añaden claves secretas o servicios de pago.
+CAMBIO FUNCIONAL:
+- Se crea un único punto de entrada llamado Centro unificado de Atlas.
+- El centro contiene cuatro accesos diferentes: Atlas cosmológico (cosmos), Atlas universal (atlas-expanded), Atlas anatómico (body-atlas) y Atlas espacial 3D (atlas-studio).
+- Se eliminan los accesos repetidos del menú lateral, barra de tareas, directorio, Núcleo Central y accesos rápidos de inicio; los módulos especializados siguen existiendo y se abren desde el centro.
+- Se conserva el estilo monocromático del Atlas anatómico existente.
+
+VALIDACIÓN LOCAL:
+- node --check app.js: correcto
+- node --check aurion-atlas-center.js: correcto
+- node --check sw.js: correcto
+- Parser HTML: correcto
+- Suite automatizada: 152/152 pruebas aprobadas (incluye los cuatro archivos de prueba actualizados).
+
+La validación automatizada no sustituye una prueba visual en el navegador ni una comprobación en el sitio publicado.
