@@ -5,7 +5,7 @@
 'use strict';
 const root = typeof window !== 'undefined' ? window : globalThis;
 const STORE = 'aurion.lote08.workspace.v1';
-const APP_VERSION = '2.5V';
+const APP_VERSION = '2.7.5';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = prefix => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;
