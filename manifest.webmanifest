@@ -2,7 +2,7 @@
   "id": "./",
   "name": "AURION — Archivo del Equilibrio",
   "short_name": "AURION",
-  "description": "Enciclopedia, investigación y archivo interactivo del universo Kyokkōshin.",
+  "description": "Archivo enciclopédico, Núcleo Central, investigación, atlas y herramientas integradas del universo Kyokkōshin.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -40,5 +40,5 @@
       "purpose": "any"
     }
   ],
-  "version": "2.5V"
+  "version": "3.0.1"
 }

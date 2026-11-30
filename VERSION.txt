@@ -1,9 +1,10 @@
 AURION — Archivo del Equilibrio
-Versión visible: V2.7.5
-Identificador de compilación: 2.7.5
+Versión visible: V3.0.1
+Identificador de compilación: 3.0.1-atlas-real3d
 Fecha: 2026-11-30
 
-Ampliación incremental sobre la compilación V2.5V conocida: Atlas anatómico monocromático con seis sistemas y visor vectorial por capas; red de interconexiones ampliada; cronología con filtros y menciones detectadas; cosmología interactiva; buscador transversal con resultados relacionados; comparador documental de personajes, habilidades, acontecimientos, libros, capítulos y armas.
+Integración consolidada: Núcleo Central AURION con seis ramas y nodos de acceso a los módulos; Atlas anatómico monocromático; exploración cosmológica, red documental y cronología filtrable; buscador transversal; centros de investigación, simuladores, genealogía, comparador documental, biblioteca multimedia, Editor Universal, Development Core, administración, respaldos y herramientas editoriales.
 
-El diseño global conserva el tema y los colores originales. La escala de grises se aplica exclusivamente al apartado Atlas anatómico. No se incluyen servicios de IA, claves privadas ni nuevas migraciones SQL.
-Idioma de interfaz: español.
+La base conserva diez libros y cien capítulos indexados. La existencia de los índices no significa que todos los textos estén completos. Los registros sin confirmar conservan su estado.
+
+La IA local ofrece preanálisis y propuestas; la conexión externa permanece desactivada y bloqueada por presupuesto 0 COP. No se despliegan funciones Edge ni se incluyen claves privadas. Supabase sigue siendo opcional y requiere verificación real del propietario.

@@ -1,0 +1,37 @@
+AURION · REPARACIÓN DEL ATLAS Y MODELO 3D · V3.0.1
+
+ARCHIVOS QUE DEBES REEMPLAZAR EN LA RAÍZ DEL REPOSITORIO:
+- index.html
+- app.js
+- sw.js
+- aurion-v275.js
+- aurion-atlas-center.js
+- aurion-atlas-center.css
+- aurion-lote06.js
+- aurion-lote06.css
+- VERSION.txt
+- manifest.webmanifest
+
+ARCHIVOS NUEVOS QUE DEBES AÑADIR:
+- aurion-3d-model.js
+- aurion-3d-model.css
+- assets/models/aurion-anatomia-energia.json
+- assets/models/aurion-anatomia-energia.glb
+
+PASOS:
+1. Haz una copia de seguridad del repositorio actual.
+2. Extrae este ZIP manteniendo las carpetas.
+3. Copia los archivos indicados a la raíz del repositorio y reemplaza los existentes.
+4. Copia los dos modelos dentro de la carpeta assets/models (créala si no existe).
+5. No borres atlas-anatomico-expansion.js ni atlas-anatomico-expansion.css; esta actualización deja de cargarlos, pero los conserva en el repositorio como respaldo.
+6. No vuelvas a ejecutar migraciones SQL de Supabase.
+7. Guarda los cambios y espera el despliegue de GitHub Pages.
+8. Abre AURION, haz una recarga completa (Ctrl+F5). Si el navegador conserva el sitio anterior, cierra la pestaña, vuelve a abrirlo y recarga una vez más para que el nuevo Service Worker sustituya la caché.
+
+NOTAS:
+- La nueva versión visible es V3.0.1.
+- Los scripts y estilos se solicitan primero a la red para evitar reutilizar una versión rota de JS/CSS; el resto de recursos sigue disponible mediante caché.
+- El modelo anatómico-energético contiene 248 mallas independientes y 97.676 triángulos. Es una base educativa simplificada, no un escaneo clínico ni una herramienta diagnóstica.
+- La capa energética es conceptual y no representa una estructura fisiológica demostrada.
+- El Atlas estructural muestra una escena demostrativa en perspectiva proyectada; sus nodos de ejemplo no se guardan ni se incorporan al canon.
+- La validación automatizada y de archivos no sustituye la comprobación final en tu navegador y en GitHub Pages.

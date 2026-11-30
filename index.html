@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="AURION">
   <meta name="description" content="AURION — Archivo del Equilibrio. Plataforma de conocimiento, enciclopedia, investigación, atlas, museo y exploración del universo Kyokkōshin.">
   <meta name="application-name" content="AURION — Archivo del Equilibrio">
-  <title>AURION — Archivo del Equilibrio · V3.0.0</title>
+  <title>AURION — Archivo del Equilibrio · V3.0.1</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/aurion-logo-symbol.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/aurion-icon-192.png">
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="aurion-responsive-fix.css">
   <link rel="stylesheet" href="aurion-compact-layout.css">
   <link rel="stylesheet" href="aurion-gallery-admin.css">
-  <link rel="stylesheet" href="atlas-anatomico-expansion.css">
+  <link rel="stylesheet" href="aurion-3d-model.css">
   <link rel="stylesheet" href="aurion-atlas-center.css">
   <link rel="stylesheet" href="aurion-v275.css">
   <link rel="stylesheet" href="aurion-core.css">
@@ -44,14 +44,32 @@
     <div class="boot-progress"><span id="bootProgress"></span></div>
     <div class="boot-status" id="bootStatus" role="status" aria-live="polite">INICIALIZANDO NÚCLEO DOCUMENTAL…</div>
     <button class="boot-enter" id="enterArchive">ACCEDER AL ARCHIVO <span>↗</span></button>
-    <div class="boot-foot">AURION · VERSIÓN 3.0.0 · ARCHIVO CENTRAL</div>
+    <div class="boot-foot">AURION · VERSIÓN 3.0.1 · ARCHIVO CENTRAL</div>
   </div>
+  <script>
+  (function(){
+    let reported=false;
+    function showStartupIssue(message){
+      const boot=document.getElementById('bootScreen');
+      const shell=document.getElementById('appShell');
+      if(reported||!boot||boot.hidden||!shell||!shell.hidden)return;
+      reported=true;
+      const status=document.getElementById('bootStatus');
+      if(status)status.textContent='INICIO INTERRUMPIDO · '+String(message||'Error desconocido').slice(0,180);
+      const enter=document.getElementById('enterArchive');
+      if(enter){enter.hidden=false;enter.textContent='INTENTAR ABRIR ARCHIVO ↗';enter.addEventListener('click',function(){boot.hidden=true;shell.hidden=false;},{once:true});}
+    }
+    window.addEventListener('error',function(e){showStartupIssue(e.message||e.error?.message||'Error al ejecutar un módulo.');});
+    window.addEventListener('unhandledrejection',function(e){showStartupIssue(e.reason?.message||'Error al preparar un recurso.');});
+    window.setTimeout(function(){if(!window.ArchiveApp)showStartupIssue('AURION no terminó de inicializar. Recarga después de actualizar el sitio.');},9000);
+  })();
+  </script>
 
   <div class="app-shell" id="appShell" hidden>
     <header class="topbar">
       <button class="brand-lockup" data-action="home" aria-label="AURION — ir al inicio">
         <img class="brand-logo-image" src="assets/aurion-logo-symbol.svg" alt="" width="38" height="38">
-        <span class="brand-copy"><strong>AURION</strong><small>ARCHIVO DEL EQUILIBRIO <em data-aurion-version>V3.0.0</em></small></span>
+        <span class="brand-copy"><strong>AURION</strong><small>ARCHIVO DEL EQUILIBRIO <em data-aurion-version>V3.0.1</em></small></span>
       </button>
       <div class="topbar-center">
         <div class="global-search-wrap">
@@ -88,7 +106,6 @@
           <button class="nav-link" data-page="abilities"><span class="nav-symbol">⌁</span><span>Habilidades y técnicas</span></button>
           <button class="nav-link" data-page="arsenal"><span class="nav-symbol">⚔</span><span>Arsenal</span></button>
           <button class="nav-link" data-page="battles"><span class="nav-symbol">⌘</span><span>Enfrentamientos</span></button>
-          <button class="nav-link" data-page="atlas-center"><span class="nav-symbol">◎</span><span>Centro unificado de Atlas</span></button>
           <button class="nav-link" data-page="laboratory"><span class="nav-symbol">⌬</span><span>Sistema energético</span></button>
           <button class="nav-link" data-page="emblems"><span class="nav-symbol">✧</span><span>Heráldica y emblemas</span></button>
           <button class="nav-link" data-page="fragment"><span class="nav-symbol">✧</span><span>Fragmento y Kinko</span></button>
@@ -96,6 +113,12 @@
           <button class="nav-link" data-page="timeline"><span class="nav-symbol">◷</span><span>Cronología</span></button>
           <button class="nav-link" data-page="organizations"><span class="nav-symbol">▤</span><span>Organizaciones</span></button>
           <button class="nav-link" data-page="classified"><span class="nav-symbol">▣</span><span>Archivos clasificados</span></button>
+          <div class="nav-section-label">ATLAS GENERALES</div>
+          <button class="nav-link" data-page="atlas-center"><span class="nav-symbol">◎</span><span>Centro general de Atlas</span><small>ÍNDICE</small></button>
+          <button class="nav-link" data-page="cosmos"><span class="nav-symbol">◉</span><span>Atlas cosmológico</span></button>
+          <button class="nav-link" data-page="atlas-expanded"><span class="nav-symbol">⌖</span><span>Atlas universal</span></button>
+          <button class="nav-link" data-page="body-atlas"><span class="nav-symbol">⟐</span><span>Atlas anatómico-energético 3D</span></button>
+          <button class="nav-link" data-page="atlas-studio"><span class="nav-symbol">⌬</span><span>Atlas estructural</span></button>
           <div class="nav-section-label">CENTROS Y SISTEMAS</div>
           <button class="nav-link" data-page="research-center"><span class="nav-symbol">⌬</span><span>Centro de investigación</span></button>
           <button class="nav-link" data-page="civilizations"><span class="nav-symbol">▤</span><span>Civilizaciones y culturas</span></button>
@@ -116,7 +139,7 @@
           <button class="nav-link" data-page="bibliography"><span class="nav-symbol">▤</span><span>Bibliografía y fuentes</span></button>
           <button class="nav-link" data-page="terminal"><span class="nav-symbol">⌘</span><span>DEVELOPMENT CORE</span><small>DEV</small></button>
           <button class="nav-link" data-page="lot05-studio"><span class="nav-symbol">◇</span><span>Laboratorio de sistemas</span></button>
-          <div class="nav-section-label">ATLAS Y LABORATORIOS</div>
+          <div class="nav-section-label">LABORATORIOS Y SIMULACIÓN</div>
           <button class="nav-link" data-page="energy-studio"><span class="nav-symbol">∿</span><span>Laboratorio energético</span></button>
           <button class="nav-link" data-page="battle-studio"><span class="nav-symbol">⌘</span><span>Reconstrucción de enfrentamientos</span></button>
           <div class="nav-section-label">GENEALOGÍA Y FORMACIÓN</div>
@@ -194,10 +217,10 @@
   <script src="./aurion-public-supabase.js"></script>
   <script src="supabase-bridge.js"></script>
   <script src="universal-editor.js"></script>
+  <script src="aurion-3d-model.js"></script>
   <script src="development-core.js"></script>
   <script src="aurion-atlas-center.js"></script>
   <script src="app.js"></script>
-  <script src="atlas-anatomico-expansion.js"></script>
   <script src="media-backup.js"></script>
   <script src="asset-manager.js"></script>
   <script src="image-viewer.js"></script>

@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v30-core-integrated-atlas-center-20261130-r2';
+const CACHE = 'aurion-archive-v30-core-integrated-atlas-center-20261130-r3';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",
@@ -13,8 +13,8 @@ const ASSETS = [
   "./aurion-responsive-fix.css",
   "./aurion-compact-layout.css",
   "./aurion-gallery-admin.css",
-  "./atlas-anatomico-expansion.css",
   "./aurion-atlas-center.css",
+  "./aurion-3d-model.css",
   "./aurion-core.css",
   "./aurion-v275.css",
   "./archive-knowledge-v2.css",
@@ -22,8 +22,8 @@ const ASSETS = [
   "./data.js",
   "./editorial.js",
   "./app.js",
-  "./atlas-anatomico-expansion.js",
   "./aurion-atlas-center.js",
+  "./aurion-3d-model.js",
   "./universal-editor.js",
   "./development-core.js",
   "./asset-manager.js",
@@ -45,6 +45,8 @@ const ASSETS = [
   "./aurion-v275.js",
   "./archive-knowledge-v2.js",
   "./manifest.webmanifest",
+  "./assets/models/aurion-anatomia-energia.json",
+  "./assets/models/aurion-anatomia-energia.glb",
   "./assets/aurion-logo-symbol.svg",
   "./assets/aurion-wordmark.svg",
   "./assets/aurion-icon-192.png",
@@ -130,7 +132,7 @@ self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(async cache => {
     const results = await Promise.allSettled(ASSETS.map(url => cache.add(url)));
     const failed = results.filter(x => x.status === 'rejected').length;
-    if (failed) console.warn(`V3.0.0 cache: ${failed} recursos no pudieron precargarse.`);
+    if (failed) console.warn(`V3.0.1 cache: ${failed} recursos no pudieron precargarse.`);
   }));
   self.skipWaiting();
 });
@@ -159,14 +161,23 @@ self.addEventListener('fetch', event => {
         return await cache.match(request) || await cache.match('./index.html') || new Response('AURION no está disponible sin conexión. Conéctate una vez para cargar el archivo.', {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}});
       }
     }
-    // Recursos estáticos: cache-first; un archivo faltante no debe recibir HTML como si fuera JS o imagen.
+    // JS/CSS: red primero para impedir que una caché antigua vuelva a servir una versión rota.
+    const codeResource = request.destination === 'script' || request.destination === 'style' || /\.(?:js|css)(?:\?|$)/i.test(url.pathname + url.search);
+    if (codeResource) {
+      try {
+        const response = await fetch(request, {cache:'no-store'});
+        if (response && response.status === 200 && response.type !== 'opaque') await cache.put(request, response.clone()).catch(() => {});
+        return response;
+      } catch {
+        return await cache.match(request) || new Response('Código no disponible sin conexión.', {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}});
+      }
+    }
+    // Otros recursos: cache-first para conservar medios y modelos 3D sin conexión.
     const cached = await cache.match(request);
     if (cached) return cached;
     try {
       const response = await fetch(request);
-      if (response && response.status === 200 && response.type !== 'opaque') {
-        await cache.put(request, response.clone()).catch(() => {});
-      }
+      if (response && response.status === 200 && response.type !== 'opaque') await cache.put(request, response.clone()).catch(() => {});
       return response;
     } catch {
       return new Response('Recurso no disponible sin conexión.', {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}});
