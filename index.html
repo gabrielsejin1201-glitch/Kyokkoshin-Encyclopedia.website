@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AURION">
+  <meta name="description" content="AURION — Archivo del Equilibrio. Plataforma de conocimiento, enciclopedia, investigación, atlas, museo y exploración del universo Kyokkōshin.">
+  <meta name="application-name" content="AURION — Archivo del Equilibrio">
+  <title>AURION — Archivo del Equilibrio · V2.5V</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/aurion-logo-symbol.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/aurion-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editorial-assistant.css">
+  <link rel="stylesheet" href="v2-modules.css">
+  <link rel="stylesheet" href="aurion-advanced.css">
+  <link rel="stylesheet" href="archive-knowledge-v2.css">
+  <link rel="stylesheet" href="aurion-lote05.css">
+  <link rel="stylesheet" href="aurion-lote06.css">
+  <link rel="stylesheet" href="aurion-lote07.css">
+  <link rel="stylesheet" href="aurion-lote08.css">
+</head>
+<body data-theme="dark" data-density="compact" data-motion="full" data-performance="balanced">
+  <a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-sigil"><img src="assets/aurion-logo-symbol.svg" alt="" width="120" height="120"></div>
+    <div class="boot-kicker">AURION · ARCHIVO CENTRAL</div>
+    <div class="boot-title">AURION</div>
+    <div class="boot-subtitle">ARCHIVO DEL EQUILIBRIO · UNIVERSO KYOKKŌSHIN</div>
+    <div class="boot-progress"><span id="bootProgress"></span></div>
+    <div class="boot-status" id="bootStatus" role="status" aria-live="polite">INICIALIZANDO NÚCLEO DOCUMENTAL…</div>
+    <button class="boot-enter" id="enterArchive">ACCEDER AL ARCHIVO <span>↗</span></button>
+    <div class="boot-foot">AURION · VERSIÓN 2.5V · ARCHIVO CENTRAL</div>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <button class="brand-lockup" data-action="home" aria-label="AURION — ir al inicio">
+        <img class="brand-logo-image" src="assets/aurion-logo-symbol.svg" alt="" width="38" height="38">
+        <span class="brand-copy"><strong>AURION</strong><small>ARCHIVO DEL EQUILIBRIO <em>V2.5V</em></small></span>
+      </button>
+      <div class="topbar-center">
+        <div class="global-search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="globalSearch" type="search" placeholder="Buscar en el archivo…" autocomplete="off" aria-label="Buscar en el archivo">
+          <kbd>CTRL K</kbd>
+          <div class="search-results" id="searchResults" hidden></div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="system-state"><i></i> SISTEMA OPERATIVO</span>
+        <button class="icon-button" data-action="research-mode" title="Centro de investigación a pantalla completa" aria-label="Centro de investigación">⛶</button>
+        <button class="icon-button" data-action="save-workspace" title="Guardar escritorio" aria-label="Guardar escritorio">▣</button>
+        <button class="icon-button" data-action="toggle-right" title="Panel contextual" aria-label="Panel contextual">◫</button>
+        <button class="icon-button" data-action="toggle-sound" title="Audio" aria-label="Audio">♫</button>
+        <button class="icon-button" data-action="settings" title="Configuración" aria-label="Configuración">⚙</button>
+        <button class="avatar-button" data-action="profile" title="Perfil local">A</button>
+        <button class="icon-button bar-close-button" data-action="toggle-topbar" title="Ocultar barra superior" aria-label="Ocultar barra superior">⌃</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head"><span>ÍNDICE CENTRAL</span><button class="tiny-icon" data-action="toggle-sidebar" title="Contraer navegación">‹</button></div>
+        <div class="sidebar-scroll">
+          <button class="nav-link active" data-page="home"><span class="nav-symbol">⌂</span><span>Centro de operaciones</span><small>01</small></button>
+          <div class="nav-section-label">ENCICLOPEDIA <button class="tiny-icon" data-action="collapse-books">−</button></div>
+          <div id="bookNavigation" class="book-navigation"></div>
+          <div class="nav-section-label">SISTEMAS DE INVESTIGACIÓN</div>
+          <button class="nav-link" data-page="characters"><span class="nav-symbol">◉</span><span>Personajes y entidades</span></button>
+          <button class="nav-link" data-page="abilities"><span class="nav-symbol">⌁</span><span>Habilidades y técnicas</span></button>
+          <button class="nav-link" data-page="arsenal"><span class="nav-symbol">⚔</span><span>Arsenal</span></button>
+          <button class="nav-link" data-page="battles"><span class="nav-symbol">⌘</span><span>Enfrentamientos</span></button>
+          <button class="nav-link" data-page="cosmos"><span class="nav-symbol">◎</span><span>Atlas del cosmos</span></button>
+          <button class="nav-link" data-page="laboratory"><span class="nav-symbol">⌬</span><span>Sistema energético</span></button>
+          <button class="nav-link" data-page="body-atlas"><span class="nav-symbol">◉</span><span>Atlas anatómico-energético</span></button>
+          <button class="nav-link" data-page="emblems"><span class="nav-symbol">✧</span><span>Heráldica y emblemas</span></button>
+          <button class="nav-link" data-page="fragment"><span class="nav-symbol">✧</span><span>Fragmento y Kinko</span></button>
+          <button class="nav-link" data-page="network"><span class="nav-symbol">⌘</span><span>Red de interconexiones</span></button>
+          <button class="nav-link" data-page="timeline"><span class="nav-symbol">◷</span><span>Cronología</span></button>
+          <button class="nav-link" data-page="organizations"><span class="nav-symbol">▤</span><span>Organizaciones</span></button>
+          <button class="nav-link" data-page="classified"><span class="nav-symbol">▣</span><span>Archivos clasificados</span></button>
+          <div class="nav-section-label">CENTROS Y SISTEMAS</div>
+          <button class="nav-link" data-page="research-center"><span class="nav-symbol">⌬</span><span>Centro de investigación</span></button>
+          <button class="nav-link" data-page="atlas-expanded"><span class="nav-symbol">◎</span><span>Atlas universal · capas</span></button>
+          <button class="nav-link" data-page="civilizations"><span class="nav-symbol">▤</span><span>Civilizaciones y culturas</span></button>
+          <button class="nav-link" data-page="simulators"><span class="nav-symbol">∿</span><span>Simuladores científicos</span></button>
+          <button class="nav-link" data-page="museum"><span class="nav-symbol">▧</span><span>Museo virtual</span></button>
+          <button class="nav-link" data-page="admin-center"><span class="nav-symbol">⌘</span><span>Administración y diagnóstico</span></button>
+          <button class="nav-link" data-page="knowledge-hub"><span class="nav-symbol">⌕</span><span>Explorador integral</span></button>
+          <button class="nav-link" data-page="relationship-ledger"><span class="nav-symbol">⌘</span><span>Relaciones semánticas y fuentes</span></button>
+          <button class="nav-link" data-page="data-architecture"><span class="nav-symbol">▦</span><span>Arquitectura de datos</span></button>
+          <button class="nav-link" data-page="academy-studio"><span class="nav-symbol">▥</span><span>Academia del Archivo</span></button>
+          <div class="nav-section-label">EXPLORACIÓN Y RECURSOS</div>
+          <button class="nav-link" data-page="multimedia"><span class="nav-symbol">▧</span><span>Biblioteca multimedia publicada</span></button>
+          <button class="nav-link" data-page="assets"><span class="nav-symbol">⇧</span><span>Gestor de archivos propios</span><small>LOCAL</small></button>
+          <button class="nav-link" data-page="progress"><span class="nav-symbol">◌</span><span>Progreso y descubrimientos</span></button>
+          <div class="nav-section-label">ASISTENCIA Y DESARROLLO</div>
+          <button class="nav-link" data-page="assistant"><span class="nav-symbol">✧</span><span>Asistente editorial</span></button>
+          <button class="nav-link" data-page="advanced-search"><span class="nav-symbol">⌕</span><span>Búsqueda avanzada</span></button>
+          <button class="nav-link" data-page="bibliography"><span class="nav-symbol">▤</span><span>Bibliografía y fuentes</span></button>
+          <button class="nav-link" data-page="terminal"><span class="nav-symbol">⌘</span><span>DEVELOPMENT CORE</span><small>DEV</small></button>
+          <button class="nav-link" data-page="lot05-studio"><span class="nav-symbol">◇</span><span>Laboratorio de sistemas</span></button>
+          <div class="nav-section-label">ATLAS Y LABORATORIOS</div>
+          <button class="nav-link" data-page="atlas-studio"><span class="nav-symbol">◎</span><span>Atlas espacial 3D</span></button>
+          <button class="nav-link" data-page="energy-studio"><span class="nav-symbol">∿</span><span>Laboratorio energético</span></button>
+          <button class="nav-link" data-page="battle-studio"><span class="nav-symbol">⌘</span><span>Reconstrucción de enfrentamientos</span></button>
+          <div class="nav-section-label">GENEALOGÍA Y FORMACIÓN</div>
+          <button class="nav-link" data-page="genealogy-studio"><span class="nav-symbol">⌘</span><span>Genealogía de personajes</span></button>
+          <button class="nav-link" data-page="protocol-studio"><span class="nav-symbol">⟁</span><span>Energy Protocol · desafíos</span></button>
+          <div class="nav-section-label">CREACIÓN Y PUBLICACIÓN</div>
+          <button class="nav-link" data-page="sound-studio"><span class="nav-symbol">♫</span><span>Estudio sonoro</span></button>
+          <button class="nav-link" data-page="bilingual-center"><span class="nav-symbol">文</span><span>Traducciones editoriales (opcional)</span></button>
+          <button class="nav-link" data-page="publication-center"><span class="nav-symbol">⇧</span><span>Centro de publicación</span></button>
+          <button class="nav-link" data-page="manual"><span class="nav-symbol">▥</span><span>Manual de usuario</span></button>
+          <button class="nav-link" data-page="editor"><span class="nav-symbol">✎</span><span>Modificar enciclopedia</span></button>
+          <button class="nav-link" data-page="universal-editor"><span class="nav-symbol">▦</span><span>Editor universal</span><small>ADMIN</small></button>
+          <button class="nav-link" data-page="advanced-workbench"><span class="nav-symbol">✧</span><span>AURION Studio</span><small>ADVANCED</small></button>
+          <button class="nav-link" data-page="custom-records"><span class="nav-symbol">▤</span><span>Registros ampliados</span></button>
+          <button class="nav-link" data-page="versions"><span class="nav-symbol">↺</span><span>Versiones y respaldo</span></button>
+          <button class="nav-link" data-page="settings"><span class="nav-symbol">⚙</span><span>Configuración</span></button>
+        </div>
+        <div class="sidebar-foot"><div class="storage-line"><span>ALMACENAMIENTO LOCAL</span><b>ACTIVO</b></div><div class="storage-bar"><i></i></div><small>Preferencias y progreso en este dispositivo</small></div>
+      </aside>
+
+      <button class="sidebar-restore" id="sidebarRestore" data-action="toggle-sidebar" aria-label="Mostrar navegación" title="Mostrar navegación">☰</button>
+
+      <main class="main-content" id="mainContent" tabindex="-1" aria-label="Contenido de investigación">
+        <div class="sr-only" id="routeAnnouncement" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="scroll-progress-track" aria-hidden="true"><span id="scrollProgressFill"></span></div>
+        <div class="page-container" id="pageContainer"></div>
+        <button class="scroll-to-top" id="scrollToTop" type="button" aria-label="Volver al inicio del contenido" title="Volver al inicio">↑</button>
+      </main>
+
+      <aside class="right-panel" id="rightPanel">
+        <div class="right-panel-head"><div><span class="eyebrow">PANEL CONTEXTUAL</span><strong>Centro de análisis</strong></div><button class="tiny-icon" data-action="toggle-right" aria-label="Cerrar panel">×</button></div>
+        <div class="right-tabs" role="tablist">
+          <button class="right-tab active" data-right-tab="references">Referencias</button>
+          <button class="right-tab" data-right-tab="relations">Relaciones</button>
+          <button class="right-tab" data-right-tab="stats">Datos</button>
+        </div>
+        <div class="right-panel-content" id="rightPanelContent"></div>
+      </aside>
+    </div>
+    <nav class="taskbar" id="taskbar" aria-label="Barra de tareas">
+      <div class="taskbar-brand"><img src="assets/aurion-logo-symbol.svg" alt="" width="22" height="22"><span>AURION</span></div>
+      <div class="taskbar-links">
+        <button class="taskbar-link active" data-page="home" title="Centro de operaciones"><span>⌂</span><small>Inicio</small></button>
+        <button class="taskbar-link" data-page="characters" title="Personajes y entidades"><span>◉</span><small>Personajes</small></button>
+        <button class="taskbar-link" data-page="abilities" title="Habilidades y técnicas"><span>⌁</span><small>Habilidades</small></button>
+        <button class="taskbar-link" data-page="arsenal" title="Arsenal"><span>⚔</span><small>Arsenal</small></button>
+        <button class="taskbar-link" data-page="cosmos" title="Atlas cosmológico"><span>◎</span><small>Atlas</small></button>
+        <button class="taskbar-link" data-page="network" title="Red de interconexiones"><span>⌘</span><small>Red</small></button>
+        <button class="taskbar-link" data-page="assets" title="Mis archivos y recursos"><span>⇧</span><small>Mis archivos</small></button>
+        <button class="taskbar-link" data-page="progress" title="Progreso y descubrimientos"><span>◌</span><small>Progreso</small></button>
+        <button class="taskbar-link" data-page="manual" title="Guía completa y mapa del sitio"><span>▥</span><small>Guía</small></button>
+        <button class="taskbar-link" data-page="settings" title="Configuración"><span>⚙</span><small>Ajustes</small></button>
+      </div>
+      <div class="taskbar-tools">
+        <span class="taskbar-active" id="taskbarActive">CENTRO DE OPERACIONES</span>
+        <button class="taskbar-tool" data-action="toggle-sidebar" title="Mostrar u ocultar índice" aria-label="Mostrar u ocultar índice">☰</button>
+        <button class="taskbar-tool" data-action="toggle-right" title="Mostrar u ocultar panel contextual" aria-label="Mostrar u ocultar panel contextual">◫</button>
+        <button class="taskbar-tool" data-action="toggle-taskbar" title="Ocultar barra de tareas" aria-label="Ocultar barra de tareas">⌄</button>
+      </div>
+    </nav>
+    <footer class="statusbar"><div><i class="status-dot"></i> ARCHIVO DISPONIBLE <span class="status-divider">/</span> <span id="currentLocation">CENTRO DE OPERACIONES</span></div><div><span id="clock">--:--:--</span><span class="status-divider">|</span><span>LOCAL / OFFLINE READY</span><button class="statusbar-close" data-action="toggle-statusbar" title="Ocultar barra de estado" aria-label="Ocultar barra de estado">×</button></div></footer>
+  </div>
+  <div class="bar-restore-dock" id="barRestoreDock" aria-label="Restaurar barras"></div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><div><span class="eyebrow" id="modalEyebrow">ARCHIVO</span><h2 id="modalTitle">Ventana</h2></div><button class="icon-button" data-action="close-modal" aria-label="Cerrar">×</button></header><div class="modal-body" id="modalBody"></div></section></div>
+  <div class="window-layer" id="windowLayer" aria-live="polite"></div>
+  <div class="image-lightbox" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="Visor de imagen"><button class="image-lightbox-close" id="imageLightboxClose" aria-label="Cerrar visor">×</button><button class="image-lightbox-fullscreen" id="imageLightboxFullscreen" aria-label="Alternar pantalla completa">⛶</button><img id="imageLightboxImage" alt=""><div class="image-lightbox-caption" id="imageLightboxCaption"></div></div>
+  <input type="file" id="restoreFile" accept="application/json" hidden>
+  <input type="file" id="coreImportFile" accept="application/json" hidden>
+
+  <script src="data.js"></script>
+  <script src="editorial.js"></script>
+  <script src="./aurion-public-supabase.js"></script>
+  <script src="supabase-bridge.js"></script>
+  <script src="universal-editor.js"></script>
+  <script src="development-core.js"></script>
+  <script src="app.js"></script>
+  <script src="media-backup.js"></script>
+  <script src="asset-manager.js"></script>
+  <script src="image-viewer.js"></script>
+  <script src="canon-context-v2.js"></script>
+  <script src="assistant-core.js"></script>
+  <script src="ai-orchestrator.js"></script>
+  <script src="editorial-assistant.js"></script>
+  <script src="v2-modules.js"></script>
+  <script src="archive-knowledge-v2.js"></script>
+  <script src="aurion-engines.js"></script>
+  <script src="aurion-advanced.js"></script>
+  <script src="aurion-lote05.js"></script>
+  <script src="aurion-lote06.js"></script>
+  <script src="aurion-lote07.js"></script>
+  <script src="aurion-lote08.js"></script>
+</body>
+</html>
