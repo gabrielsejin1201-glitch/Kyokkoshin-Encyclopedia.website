@@ -1,0 +1,355 @@
+/* AURION V2.5V — Corrección de proporciones y desbordamientos
+   Hoja adicional: no reemplaza ni modifica las hojas de estilos existentes. */
+
+:root {
+  --aurion-page-gutter: clamp(12px, 2.6vw, 34px);
+}
+
+html {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body,
+.app-shell,
+.workspace,
+.main-content,
+.page-container {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body,
+.app-shell {
+  width: 100%;
+}
+
+.workspace {
+  grid-template-columns: minmax(0, var(--sidebar)) minmax(0, 1fr) minmax(0, var(--right));
+}
+
+.main-content {
+  min-width: 0;
+  overflow-x: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.page-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-left: var(--aurion-page-gutter);
+  padding-right: var(--aurion-page-gutter);
+}
+
+/* Evita que una tarjeta, panel o columna imponga el ancho de su contenido. */
+[class*="grid"],
+[class*="layout"],
+[class*="workspace"] {
+  min-width: 0;
+}
+
+[class*="grid"] > *,
+[class*="layout"] > *,
+[class*="workspace"] > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel,
+.tool-card,
+.book-card,
+.character-card,
+.media-card,
+.asset-card,
+.right-card,
+.article-body,
+.article-aside,
+.page-banner,
+.hero {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img,
+picture,
+video,
+canvas,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+img,
+video,
+canvas {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea,
+.btn {
+  max-width: 100%;
+  min-width: 0;
+}
+
+p,
+li,
+dd,
+dt,
+h1,
+h2,
+h3,
+h4,
+strong,
+a,
+small,
+label {
+  overflow-wrap: anywhere;
+}
+
+pre,
+.code-block,
+.dev-terminal-output {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.page-topline,
+.page-actions,
+.page-banner,
+.book-detail-head,
+.character-profile-hero,
+.asset-toolbar,
+.filter-row,
+.panel-head {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.page-actions > *,
+.panel-head > *,
+.book-detail-head > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* El contenido editorial y las imágenes conservan su proporción. */
+.article-body,
+.article-section,
+.article-intro,
+.chapter-content,
+.book-content,
+.character-editorial,
+.custom-editorial-section {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.article-body img,
+.article-section img,
+.chapter-content img,
+.book-content img,
+.character-editorial img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Escritorios medianos y pantallas con poco ancho útil. */
+@media (max-width: 1180px) {
+  :root {
+    --sidebar: 226px;
+    --right: 0px;
+  }
+
+  .workspace,
+  .right-hidden .workspace {
+    grid-template-columns: minmax(0, var(--sidebar)) minmax(0, 1fr) !important;
+  }
+
+  .right-panel {
+    display: none;
+  }
+
+  .topbar {
+    grid-template-columns: minmax(0, var(--sidebar)) minmax(0, 1fr) auto;
+  }
+
+  .page-container {
+    padding-left: clamp(14px, 2.2vw, 26px);
+    padding-right: clamp(14px, 2.2vw, 26px);
+  }
+}
+
+@media (max-width: 900px) {
+  .character-profile-grid,
+  .asset-upload-layout,
+  .article-layout,
+  .two-column,
+  .lab-grid,
+  .settings-grid,
+  .ue-layout,
+  .body-atlas-layout,
+  .dev-workspace-grid,
+  .dev-lower-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .article-aside {
+    position: static;
+    order: 0;
+  }
+
+  .page-topline {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace,
+  .right-hidden .workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .main-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .page-container {
+    width: 100%;
+    padding: 18px 13px 52px;
+  }
+
+  .page-topline {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .page-actions {
+    justify-content: flex-start;
+  }
+
+  .page-actions .btn {
+    white-space: normal;
+  }
+
+  .page-banner {
+    padding: 17px;
+  }
+
+  .hero {
+    padding: 22px 17px;
+  }
+
+  .hero h1,
+  .page-title {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .book-detail-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .article-body {
+    padding: 17px;
+  }
+
+  .detail-grid,
+  .field-grid,
+  .chapter-list,
+  .ue-payload-row,
+  .ue-add-field-row,
+  .ue-emblem-studio-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .modal {
+    width: min(100%, 680px);
+    max-width: calc(100vw - 16px);
+  }
+
+  .floating-window {
+    left: 8px !important;
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .page-container {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .tool-grid,
+  .media-grid,
+  .character-grid,
+  .asset-grid,
+  .archive-art-grid,
+  .aurion-directory-links,
+  .aurion-directory-characters,
+  .aurion-guide-grid,
+  .aurion-folder-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .book-grid,
+  .stats-grid,
+  .user-art-grid,
+  .arsenal-gallery,
+  .symbol-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .panel,
+  .tool-card,
+  .article-body,
+  .asset-upload-panel {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .topbar-actions {
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .topbar-actions .icon-button,
+  .topbar-actions .avatar-button {
+    flex: 0 0 auto;
+  }
+
+  .statusbar {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .page-actions .btn,
+  .asset-folder-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .book-grid,
+  .stats-grid,
+  .user-art-grid,
+  .arsenal-gallery,
+  .symbol-gallery {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 8vw, 29px);
+  }
+}
