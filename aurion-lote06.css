@@ -36,5 +36,3 @@
 @media(max-width:760px){.l6-atlas-guide-head{flex-direction:column}.l6-atlas-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.l6-electric-mark{font-size:8px}.l6-atlas-guide{padding:12px}}
 @media(max-width:440px){.l6-atlas-guide-grid{grid-template-columns:1fr}.l6-atlas-guide-head h2{font-size:15px}.l6-atlas-guide-grid article{padding:10px}}
 @media(prefers-reduced-motion:reduce){.l6-electric-mark i{animation:none}}
-
-.l6-scene-notice{margin:0;padding:8px 12px;border-top:1px solid rgba(230,235,242,.14);background:rgba(255,255,255,.025);color:#b8bec8;font:8px/1.5 var(--mono,monospace);letter-spacing:.09em}.l6-scene-notice[hidden]{display:none}

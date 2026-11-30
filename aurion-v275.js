@@ -194,8 +194,8 @@
   }
 
   function setVersionStamp(){
-    document.documentElement.dataset.aurionVersion='3.0.1';
-    document.querySelectorAll('[data-aurion-version]').forEach(x=>x.textContent='V3.0.1');
+    document.documentElement.dataset.aurionVersion='3.0.0';
+    document.querySelectorAll('[data-aurion-version]').forEach(x=>x.textContent='V3.0.0');
   }
   bindApp();setVersionStamp();
   const pageRoot=$('#pageContainer');

@@ -1,0 +1,22 @@
+AURION · RECUPERACIÓN DEL INICIO
+Base de recuperación: V3.0.0 (antes de conectar el nuevo visor 3D).
+
+QUÉ HACE
+- Restaura el orden de carga anterior de los módulos que ya estaban integrados.
+- Retira temporalmente del HTML las referencias a aurion-3d-model.js y aurion-3d-model.css.
+- Vuelve a activar atlas-anatomico-expansion.js y su CSS existente para que el visor 3D nuevo no pueda bloquear el arranque.
+- Mantiene un solo grupo ATLAS GENERALES en la barra lateral.
+- Crea una caché de Service Worker nueva para no reutilizar la caché de la actualización fallida.
+
+INSTALACIÓN
+1. Haz una copia de seguridad del repositorio.
+2. Extrae el ZIP conservando sus rutas.
+3. Copia los archivos de este ZIP a la raíz del repositorio y reemplaza los archivos existentes.
+4. Guarda los cambios y espera a GitHub Pages.
+5. Abre la web y haz Ctrl+F5. Si sigue igual, cierra todas las pestañas de AURION y vuelve a abrirla.
+
+IMPORTANTE
+- Este es un paquete de recuperación del arranque, no la integración definitiva del nuevo modelo 3D.
+- aurion-3d-model.js, aurion-3d-model.css y assets/models permanecen en el repositorio pero no se cargan. No los borres.
+- El modelo 3D nuevo se volverá a integrar cuando el inicio esté confirmado estable, en una actualización separada.
+- No ejecutes migraciones SQL.

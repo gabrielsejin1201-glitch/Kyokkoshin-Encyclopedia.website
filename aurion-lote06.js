@@ -13,17 +13,6 @@
   state.atlas ||= {nodes:[],edges:[],layer:'all'};
   state.energy ||= {runs:[],chain:[],label:'Experimento sin título'};
   state.battles ||= {records:[],activeId:null};
-  const DEMO_NODES = [
-    {id:'demo-core',name:'Núcleo central',x:0,y:0,z:0,layer:'custom',status:'proposal',description:'Nodo demostrativo central; no forma parte de los registros guardados.'},
-    {id:'demo-upper',name:'Estructura superior',x:0,y:118,z:-12,layer:'dimension',status:'proposal',description:'Ejemplo de posición elevada en el eje Y.'},
-    {id:'demo-left',name:'Módulo lateral A',x:-142,y:22,z:46,layer:'cosmic',status:'proposal',description:'Ejemplo de estructura lateral.'},
-    {id:'demo-right',name:'Módulo lateral B',x:142,y:22,z:-46,layer:'cosmic',status:'proposal',description:'Ejemplo de estructura lateral.'},
-    {id:'demo-lower',name:'Estructura inferior',x:0,y:-116,z:8,layer:'anatomical',status:'proposal',description:'Ejemplo de base estructural.'},
-    {id:'demo-front',name:'Conector frontal',x:-84,y:-65,z:112,layer:'custom',status:'proposal',description:'Ejemplo de profundidad positiva.'},
-    {id:'demo-back',name:'Conector posterior',x:92,y:-55,z:-112,layer:'custom',status:'proposal',description:'Ejemplo de profundidad negativa.'},
-    {id:'demo-bridge',name:'Puente transversal',x:0,y:65,z:122,layer:'cultural',status:'proposal',description:'Ejemplo de conexión transversal.'}
-  ];
-  const DEMO_EDGES = [['demo-core','demo-upper'],['demo-core','demo-left'],['demo-core','demo-right'],['demo-core','demo-lower'],['demo-left','demo-front'],['demo-right','demo-back'],['demo-upper','demo-bridge'],['demo-bridge','demo-front'],['demo-bridge','demo-back']].map(([from,to],i)=>({id:`demo-edge-${i}`,from,to,label:'conexión demostrativa',status:'proposal'}));
   let view = {page:'atlas-studio',tab:'map',yaw:.55,pitch:.32,zoom:1,drag:null,chart:null};
   let atlasAnimationFrame=0, atlasLastPaint=0, atlasPhase=0, atlasMetricsSignature='';
   const notify = (title, detail='') => {
@@ -88,16 +77,16 @@
     </section>`;
   }
   function renderAtlas() {
-    const body=`<section class="l6-atlas-guide"><div class="l6-atlas-guide-head"><div><span class="l6-label">GUÍA DE EXPLORACIÓN</span><h2>Cómo funciona el mapa estructural</h2><p>El atlas organiza nodos y relaciones sobre tres ejes espaciales. La perspectiva se proyecta en pantalla para facilitar la lectura; no es un modelo físico ni sustituye al visor de mallas anatómicas.</p></div><span class="l6-electric-mark"><i></i> CIRCUITO DE DATOS</span></div><div class="l6-atlas-guide-grid">
+    const body=`<section class="l6-atlas-guide"><div class="l6-atlas-guide-head"><div><span class="l6-label">GUÍA DE EXPLORACIÓN</span><h2>Cómo funciona el espacio tridimensional</h2><p>El atlas convierte registros y relaciones en una red espacial interactiva. Las líneas luminosas imitan un circuito eléctrico para que las conexiones sean más fáciles de seguir.</p></div><span class="l6-electric-mark"><i></i> CIRCUITO DE DATOS</span></div><div class="l6-atlas-guide-grid">
       <article><span>01 / COORDENADAS</span><h3>Ejes X · Y · Z</h3><p>X representa el desplazamiento horizontal, Y la altura y Z la profundidad. Al girar la vista, cambia la perspectiva con la que se proyectan los puntos.</p></article>
       <article><span>02 / NODOS</span><h3>Estructuras registradas</h3><p>Cada nodo identifica una región, dimensión, sistema o referencia. Guarda nombre, posición, capa, descripción y estado de verificación.</p></article>
       <article><span>03 / CONEXIONES</span><h3>Rutas de energía visual</h3><p>Los trazos funcionan como pistas de circuito: muestran qué nodos están relacionados. El pulso luminoso es decorativo; no mide energía ni distancia física.</p></article>
       <article><span>04 / CAPAS</span><h3>Información por categorías</h3><p>Separa registros cosmológicos, dimensionales, anatómicos o energéticos, culturales y personalizados para evitar mezclar temas distintos.</p></article>
       <article><span>05 / CONTROLES</span><h3>Explora y organiza</h3><p>Arrastra el mapa para rotarlo, usa la rueda para acercar o alejar, centra la vista cuando lo necesites y administra los enlaces en Nodos y relaciones.</p></article>
       <article><span>06 / CRITERIO</span><h3>Canon y propuestas separados</h3><p>Un nodo confirmado está respaldado por una decisión del autor. Las propuestas permanecen pendientes hasta verificarse; el atlas no inventa posiciones canónicas.</p></article>
-    </div><p class="l6-atlas-guide-note">Nota: la escena utiliza una proyección espacial conceptual sobre un lienzo 2D; no es una malla 3D física ni representa mediciones reales. El visor anatómico-energético es el módulo de geometría tridimensional real.</p></section>
-      <div class="l6-toolbar"><div class="l6-tabs"><button class="l6-tab active" data-l6-action="atlas-tab" data-tab="map">Mapa espacial</button><button class="l6-tab" data-l6-action="atlas-tab" data-tab="records">Nodos y relaciones</button></div><div class="l6-toolbar-actions"><button class="l6-btn ghost" data-l6-action="atlas-export">Exportar atlas</button><button class="l6-btn primary" data-l6-action="atlas-add-open">＋ Añadir nodo</button></div></div>
-      <div class="l6-atlas-map" id="l6AtlasMap"><div class="l6-map-head"><div><span class="l6-label">MAPA DE RELACIONES · EJES X / Y / Z</span><b>Atlas estructural</b></div><div class="l6-map-controls"><button data-l6-action="atlas-rotate" data-dir="left" aria-label="Girar a la izquierda">↶</button><button data-l6-action="atlas-rotate" data-dir="right" aria-label="Girar a la derecha">↷</button><button data-l6-action="atlas-zoom" data-dir="out" aria-label="Alejar">−</button><button data-l6-action="atlas-zoom" data-dir="in" aria-label="Acercar">＋</button><button data-l6-action="atlas-reset">Centrar</button></div></div><canvas id="l6AtlasCanvas" width="900" height="520" aria-label="Mapa estructural espacial con nodos y conexiones de demostración"></canvas><div class="l6-map-empty" id="l6AtlasEmpty" hidden><b>La vista de demostración se ha ocultado.</b><span>Añade estructuras propias para construir tu mapa documental.</span><button class="l6-btn primary" data-l6-action="atlas-add-open">Crear primer nodo</button></div><div class="l6-scene-notice" id="l6AtlasSceneNotice">ESCENA DEMOSTRATIVA · LOS NODOS NO SE GUARDAN NI REPRESENTAN CANON</div><div class="l6-map-legend"><span><i class="confirmed"></i> Confirmado</span><span><i class="proposal"></i> Propuesta / pendiente</span><span><i class="edge"></i> Conexión</span><span><i class="l6-pulse-key"></i> Pulso visual</span></div></div>
+    </div><p class="l6-atlas-guide-note">Nota: la vista 3D es una proyección conceptual para organizar información; sus coordenadas no representan medidas astronómicas reales ni modifican el canon por sí solas.</p></section>
+      <div class="l6-toolbar"><div class="l6-tabs"><button class="l6-tab active" data-l6-action="atlas-tab" data-tab="map">Circuito 3D</button><button class="l6-tab" data-l6-action="atlas-tab" data-tab="records">Nodos y relaciones</button></div><div class="l6-toolbar-actions"><button class="l6-btn ghost" data-l6-action="atlas-export">Exportar atlas</button><button class="l6-btn primary" data-l6-action="atlas-add-open">＋ Añadir nodo</button></div></div>
+      <div class="l6-atlas-map" id="l6AtlasMap"><div class="l6-map-head"><div><span class="l6-label">RED ELÉCTRICA TRIDIMENSIONAL</span><b>Circuito de estructuras</b></div><div class="l6-map-controls"><button data-l6-action="atlas-rotate" data-dir="left" aria-label="Girar a la izquierda">↶</button><button data-l6-action="atlas-rotate" data-dir="right" aria-label="Girar a la derecha">↷</button><button data-l6-action="atlas-zoom" data-dir="out" aria-label="Alejar">−</button><button data-l6-action="atlas-zoom" data-dir="in" aria-label="Acercar">＋</button><button data-l6-action="atlas-reset">Centrar</button></div></div><canvas id="l6AtlasCanvas" width="900" height="520" aria-label="Circuito tridimensional de nodos y conexiones eléctricas visuales"></canvas><div class="l6-map-empty" id="l6AtlasEmpty"><b>El circuito está preparado para recibir nodos.</b><span>Añade estructuras documentadas o propuestas y conecta sus registros. Las luces de fondo son una ambientación visual.</span><button class="l6-btn primary" data-l6-action="atlas-add-open">Crear primer nodo</button></div><div class="l6-map-legend"><span><i class="confirmed"></i> Confirmado</span><span><i class="proposal"></i> Propuesta / pendiente</span><span><i class="edge"></i> Conexión</span><span><i class="l6-pulse-key"></i> Pulso visual</span></div></div>
       <div class="l6-metric-grid" id="l6AtlasMetrics"></div><div class="l6-panel l6-node-panel" id="l6AtlasRecords" hidden></div>
       <dialog class="l6-dialog" id="l6AtlasDialog"><form method="dialog" id="l6AtlasForm"><div class="l6-dialog-head"><div><span class="l6-label">NUEVA ESTRUCTURA</span><h2>Registrar nodo espacial</h2></div><button class="l6-close" value="cancel" aria-label="Cerrar">×</button></div><label>Nombre<input name="name" required maxlength="100" placeholder="Nombre de la estructura"></label><div class="l6-form-grid"><label>Coordenada X<input name="x" type="number" step="any" required value="0"></label><label>Coordenada Y<input name="y" type="number" step="any" required value="0"></label><label>Coordenada Z<input name="z" type="number" step="any" required value="0"></label></div><label>Capa<select name="layer"><option value="cosmic">Cosmológica</option><option value="dimension">Dimensional</option><option value="anatomical">Anatómica / energética</option><option value="cultural">Cultural / territorial</option><option value="custom">Personalizada</option></select></label><label>Estado<select name="status"><option value="proposal">Propuesta / pendiente</option><option value="confirmed">Confirmado por el autor</option></select></label><label>Descripción<textarea name="description" rows="3" placeholder="Descripción y alcance del nodo"></textarea></label><label>Fuente o referencia<input name="source" placeholder="Capítulo, expediente o referencia"></label><p class="l6-caution">Las coordenadas son valores definidos por el usuario; AURION no presupone escalas ni posiciones canónicas.</p><div class="l6-dialog-actions"><button class="l6-btn ghost" value="cancel">Cancelar</button><button class="l6-btn primary" type="submit" value="save">Guardar nodo</button></div></form></dialog>`;
     return pageShell('CARTOGRAFÍA DEL ARCHIVO','Atlas de estructuras','Una vista espacial para organizar dimensiones, regiones y sistemas. Cada coordenada debe proceder de una decisión o referencia explícita.', 'atlas',body);
@@ -142,19 +131,19 @@
     const ctx=canvas.getContext('2d'); if(!ctx)return;
     const w=canvas.width,h=canvas.height,t=atlasPhase;
     ctx.clearRect(0,0,w,h);
-    const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#08090c');bg.addColorStop(.52,'#111318');bg.addColorStop(1,'#07080b');
+    const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#050b15');bg.addColorStop(.52,'#071421');bg.addColorStop(1,'#080b18');
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-    const halo=ctx.createRadialGradient(w*.5,h*.48,20,w*.5,h*.48,w*.72);halo.addColorStop(0,'rgba(235,239,247,.10)');halo.addColorStop(.65,'rgba(190,198,210,.035)');halo.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+    const halo=ctx.createRadialGradient(w*.5,h*.48,20,w*.5,h*.48,w*.72);halo.addColorStop(0,'rgba(0,176,224,.13)');halo.addColorStop(.65,'rgba(38,91,162,.045)');halo.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
     // Grid de placa electrónica en perspectiva.
-    ctx.save();ctx.strokeStyle='rgba(220,226,236,.095)';ctx.lineWidth=1;
+    ctx.save();ctx.strokeStyle='rgba(72,164,204,.105)';ctx.lineWidth=1;
     for(let x=0;x<=w;x+=36){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
     for(let y=0;y<=h;y+=36){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
     ctx.restore();
-    const drawPath=(points,color='rgba(220,226,236,.42)',width=1.6,glow=9)=>{
+    const drawPath=(points,color='rgba(50,218,255,.42)',width=1.6,glow=9)=>{
       if(points.length<2)return;
       ctx.save();ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);
       ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=color;ctx.shadowBlur=glow;ctx.stroke();ctx.shadowBlur=0;
-      ctx.strokeStyle='rgba(242,245,250,.48)';ctx.lineWidth=Math.max(.65,width*.36);ctx.stroke();ctx.restore();
+      ctx.strokeStyle='rgba(190,248,255,.48)';ctx.lineWidth=Math.max(.65,width*.36);ctx.stroke();ctx.restore();
       points.slice(1,-1).forEach(([x,y])=>{ctx.save();ctx.beginPath();ctx.arc(x,y,2.3,0,Math.PI*2);ctx.fillStyle='#9af2ff';ctx.shadowColor='#35dfff';ctx.shadowBlur=10;ctx.fill();ctx.restore();});
     };
     const pulse=(points,progress,color='#c5fbff')=>{
@@ -173,24 +162,23 @@
       [[w,h-70],[830,h-70],[830,h-112],[774,h-112],[774,h-146],[724,h-146]],
       [[w*.5,0],[w*.5,38],[w*.5+38,38],[w*.5+38,62]]
     ];
-    boardTraces.forEach((p,i)=>{drawPath(p,'rgba(205,212,222,.24)',1.4,8);pulse(p,t*.13+i*.21,'#dfe3ea');});
+    boardTraces.forEach((p,i)=>{drawPath(p,'rgba(45,204,245,.26)',1.4,8);pulse(p,t*.13+i*.21);});
     // Ejes XYZ: la perspectiva gira con el control del usuario.
     const origin=projectPoint({x:0,y:0,z:0},view.yaw,view.pitch,view.zoom,w,h);
-    const axes=[['X',1,0,0,'#e0e4eb'],['Y',0,1,0,'#aab0ba'],['Z',0,0,1,'#707782']];
+    const axes=[['X',1,0,0,'#39e8ff'],['Y',0,1,0,'#9f94ff'],['Z',0,0,1,'#53aaff']];
     axes.forEach(([label,x,y,z,color])=>{const p=projectPoint({x:x*180,y:y*180,z:z*180},view.yaw,view.pitch,view.zoom,w,h);drawPath([[origin.x,origin.y],[p.x,p.y]],color,1.3,8);ctx.save();ctx.fillStyle=color;ctx.font='bold 15px monospace';ctx.shadowColor=color;ctx.shadowBlur=9;ctx.fillText(label,p.x+8,p.y-8);ctx.restore();});
-    const hasSavedNodes=(state.atlas.nodes||[]).length>0,nodes=hasSavedNodes?state.atlas.nodes:DEMO_NODES,edges=hasSavedNodes?state.atlas.edges:DEMO_EDGES,pos=new Map(nodes.map(n=>[n.id,projectPoint(n,view.yaw,view.pitch,view.zoom,w,h)]));
+    const nodes=state.atlas.nodes||[],edges=state.atlas.edges||[],pos=new Map(nodes.map(n=>[n.id,projectPoint(n,view.yaw,view.pitch,view.zoom,w,h)]));
     // Cada conexión se dibuja como una pista de circuito con dos codos y un pulso animado.
-    edges.forEach((e,i)=>{const a=pos.get(e.from),b=pos.get(e.to);if(!a||!b)return;const mx=a.x+(b.x-a.x)*.5,pts=[[a.x,a.y],[mx,a.y],[mx,b.y],[b.x,b.y]];drawPath(pts,'rgba(225,231,240,.76)',2.2,15);pulse(pts,t*.28+i*.31,'#f3f5f8');});
+    edges.forEach((e,i)=>{const a=pos.get(e.from),b=pos.get(e.to);if(!a||!b)return;const mx=a.x+(b.x-a.x)*.5,pts=[[a.x,a.y],[mx,a.y],[mx,b.y],[b.x,b.y]];drawPath(pts,'rgba(47,220,255,.76)',2.2,15);pulse(pts,t*.28+i*.31);});
     nodes.forEach((n,i)=>{
-      const p=pos.get(n.id),r=Math.max(5,Math.min(13,8*p.scale)),color=n.status==='confirmed'?'#f3f5f8':'#b4bac4',breath=.65+.25*Math.sin(t*2.4+i*1.2);
-      ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,r+7+breath*3,0,Math.PI*2);ctx.strokeStyle=n.status==='confirmed'?'rgba(244,246,250,.28)':'rgba(180,186,198,.23)';ctx.lineWidth=1.2;ctx.stroke();
+      const p=pos.get(n.id),r=Math.max(5,Math.min(13,8*p.scale)),color=n.status==='confirmed'?'#73f4ff':'#ffc66e',breath=.65+.25*Math.sin(t*2.4+i*1.2);
+      ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,r+7+breath*3,0,Math.PI*2);ctx.strokeStyle=n.status==='confirmed'?'rgba(68,220,255,.24)':'rgba(255,187,96,.23)';ctx.lineWidth=1.2;ctx.stroke();
       ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=20;ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=1.5;ctx.strokeStyle='#dffaff';ctx.stroke();
-      const label=n.name.slice(0,28),tw=ctx.measureText(label).width,tx=p.x+14,ty=p.y-12;ctx.fillStyle='rgba(3,12,22,.86)';ctx.fillRect(tx-5,ty-13,tw+12,21);ctx.strokeStyle='rgba(218,224,234,.42)';ctx.lineWidth=.8;ctx.strokeRect(tx-5,ty-13,tw+12,21);ctx.font='12px Manrope, sans-serif';ctx.fillStyle='#eef1f5';ctx.fillText(label,tx,ty+2);ctx.restore();
+      const label=n.name.slice(0,28),tw=ctx.measureText(label).width,tx=p.x+14,ty=p.y-12;ctx.fillStyle='rgba(3,12,22,.86)';ctx.fillRect(tx-5,ty-13,tw+12,21);ctx.strokeStyle='rgba(85,211,240,.42)';ctx.lineWidth=.8;ctx.strokeRect(tx-5,ty-13,tw+12,21);ctx.font='12px Manrope, sans-serif';ctx.fillStyle='#e9faff';ctx.fillText(label,tx,ty+2);ctx.restore();
     });
-    const empty=$('#l6AtlasEmpty');if(empty)empty.hidden=true;
-    const notice=$('#l6AtlasSceneNotice');if(notice){notice.hidden=hasSavedNodes;notice.textContent=hasSavedNodes?'':'ESCENA DEMOSTRATIVA · LOS NODOS NO SE GUARDAN NI REPRESENTAN CANON';}
-    const stats=buildAtlasGraph(nodes,edges),signature=[hasSavedNodes?'saved':'demo',stats.nodes,stats.edges,stats.layers.join(','),stats.unverified].join('|');
-    if(signature!==atlasMetricsSignature){atlasMetricsSignature=signature;const metrics=$('#l6AtlasMetrics');if(metrics)metrics.innerHTML=`<div class="l6-metric"><span>${hasSavedNodes?'NODOS':'NODOS DEMO'}</span><b>${stats.nodes}</b></div><div class="l6-metric"><span>CONEXIONES</span><b>${stats.edges}</b></div><div class="l6-metric"><span>CAPAS</span><b>${stats.layers.length}</b></div><div class="l6-metric"><span>PENDIENTES</span><b>${hasSavedNodes?stats.unverified:'—'}</b></div>`;}
+    $('#l6AtlasEmpty').hidden=nodes.length>0;
+    const stats=buildAtlasGraph(nodes,edges),signature=[stats.nodes,stats.edges,stats.layers.join(','),stats.unverified].join('|');
+    if(signature!==atlasMetricsSignature){atlasMetricsSignature=signature;$('#l6AtlasMetrics').innerHTML=`<div class="l6-metric"><span>NODOS</span><b>${stats.nodes}</b></div><div class="l6-metric"><span>CONEXIONES</span><b>${stats.edges}</b></div><div class="l6-metric"><span>CAPAS</span><b>${stats.layers.length}</b></div><div class="l6-metric"><span>PENDIENTES</span><b>${stats.unverified}</b></div>`;}
   }
   function startAtlasAnimation(){
     if(atlasAnimationFrame||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;

@@ -1,6 +1,6 @@
 AURION — Archivo del Equilibrio
-Versión visible: V3.0.1
-Identificador de compilación: 3.0.1-atlas-real3d
+Versión visible: V3.0.0
+Identificador de compilación: 3.0.0-integrated
 Fecha: 2026-11-30
 
 Integración consolidada: Núcleo Central AURION con seis ramas y nodos de acceso a los módulos; Atlas anatómico monocromático; exploración cosmológica, red documental y cronología filtrable; buscador transversal; centros de investigación, simuladores, genealogía, comparador documental, biblioteca multimedia, Editor Universal, Development Core, administración, respaldos y herramientas editoriales.
