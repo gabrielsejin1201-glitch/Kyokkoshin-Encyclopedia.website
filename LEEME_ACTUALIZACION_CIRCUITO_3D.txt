@@ -1,0 +1,26 @@
+AURION V2.5V — CORRECCIÓN DEL GESTOR Y CIRCUITO 3D
+
+CONTENIDO DEL PARCHE
+- asset-manager.js: conserva el gestor de carpetas y hace más segura la actualización de IndexedDB. Los índices auxiliares se crean de forma protegida para que un índice incompatible no aborte la migración completa. Si el navegador no puede abrir la biblioteca, muestra una indicación breve y un botón para reintentar, sin exponer el mensaje técnico del motor.
+- aurion-lote06.js: amplía la explicación del Atlas espacial 3D, dibuja conexiones como pistas de circuito y añade pulsos eléctricos animados. Conserva nodos, coordenadas, estados, capas, relaciones y exportación.
+- aurion-lote06.css: aplica el estilo de circuito eléctrico, con trazos cian, nodos luminosos y tarjetas de explicación adaptables.
+- sw.js: cambia el identificador de caché para que el navegador descargue los archivos actualizados.
+
+INSTALACIÓN
+1. Descomprime este ZIP en la raíz del repositorio de GitHub.
+2. Reemplaza únicamente los cuatro archivos con el mismo nombre: asset-manager.js, aurion-lote06.js, aurion-lote06.css y sw.js.
+3. No borres ni reemplaces los demás archivos del proyecto.
+4. Haz Commit changes en la rama main.
+5. Cuando GitHub Pages termine de publicar, cierra otras pestañas de AURION que sigan abiertas y recarga con Ctrl + F5.
+
+NO REQUIERE SQL NI CAMBIOS EN SUPABASE.
+
+IMPORTANTE
+- La actualización no elimina bases de datos, carpetas ni archivos multimedia del navegador.
+- El Atlas 3D sigue siendo una proyección conceptual para organizar información; los efectos eléctricos son visuales y no representan energía ni distancias físicas reales.
+- No añade ubicaciones ficticias al canon. Los registros nuevos siguen siendo creados por el administrador y pueden quedar como propuesta/pendiente.
+- Si IndexedDB continúa bloqueada, cierra cualquier pestaña antigua de AURION y vuelve a cargar. No borres los datos del sitio: podrías perder archivos guardados localmente.
+
+VALIDACIÓN
+- Sintaxis JavaScript comprobada en asset-manager.js, aurion-lote06.js y sw.js.
+- Suite de pruebas del proyecto, con las actualizaciones anteriores superpuestas: 144 aprobadas, 0 fallidas.

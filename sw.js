@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-gallery-justify-admin';
+const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-gallery-justify-admin-20261130-indexeddb-circuit-atlas';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",

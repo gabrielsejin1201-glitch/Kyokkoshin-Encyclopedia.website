@@ -15,26 +15,52 @@
   function openDB(){
     if(dbPromise)return dbPromise;
     dbPromise=new Promise((resolve,reject)=>{
-      if(!('indexedDB'in window)){reject(new Error('IndexedDB no está disponible en este navegador.'));return;}
-      const req=indexedDB.open(DB_NAME,DB_VERSION);
+      if(!window.indexedDB){reject(new Error('El almacenamiento del navegador no está disponible.'));return;}
+      let upgradeError=null,settled=false,req;
+      try{req=window.indexedDB.open(DB_NAME,DB_VERSION);}
+      catch(error){reject(error);return;}
+      const ensureIndex=(store,name,keyPath)=>{
+        // Los índices aceleran filtros, pero no son necesarios para conservar ni leer los archivos.
+        // Si un navegador encuentra un índice incompatible, no debe abortar toda la migración.
+        try{if(!store.indexNames.contains(name))store.createIndex(name,keyPath,{unique:false});}
+        catch(error){console.warn(`AURION: se omitió el índice opcional ${name}.`,error);}
+      };
       req.onupgradeneeded=event=>{
-        const db=req.result,tx=req.target.transaction;
-        let assets;
-        if(!db.objectStoreNames.contains('assets')){
-          assets=db.createObjectStore('assets',{keyPath:'id'});
-          assets.createIndex('target','target',{unique:false});
-          assets.createIndex('created','created',{unique:false});
-          assets.createIndex('type','type',{unique:false});
-        }else assets=tx.objectStore('assets');
-        if(!assets.indexNames.contains('folderId'))assets.createIndex('folderId','folderId',{unique:false});
-        if(!db.objectStoreNames.contains('folders')){
-          const folders=db.createObjectStore('folders',{keyPath:'id'});
-          folders.createIndex('parentId','parentId',{unique:false});
-          folders.createIndex('name','name',{unique:false});
+        const db=event.target.result,tx=event.target.transaction;
+        try{
+          const assets=db.objectStoreNames.contains('assets')?tx.objectStore('assets'):db.createObjectStore('assets',{keyPath:'id'});
+          ensureIndex(assets,'target','target');
+          ensureIndex(assets,'created','created');
+          ensureIndex(assets,'type','type');
+          ensureIndex(assets,'folderId','folderId');
+          const folders=db.objectStoreNames.contains('folders')?tx.objectStore('folders'):db.createObjectStore('folders',{keyPath:'id'});
+          ensureIndex(folders,'parentId','parentId');
+          ensureIndex(folders,'name','name');
+        }catch(error){
+          upgradeError=error;
+          try{tx?.abort();}catch{}
         }
       };
-      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('No se pudo abrir la biblioteca local.'));
-    });return dbPromise;
+      req.onblocked=()=>{
+        // La apertura puede completarse cuando se cierre una pestaña antigua de AURION.
+        console.warn('AURION: la actualización de la biblioteca espera a que otra pestaña cierre su conexión.');
+      };
+      req.onerror=()=>{
+        if(settled)return;settled=true;
+        reject(upgradeError||req.error||new Error('No se pudo abrir la biblioteca multimedia.'));
+      };
+      req.onsuccess=()=>{
+        const db=req.result;
+        if(settled){db.close();return;}
+        settled=true;
+        db.onversionchange=()=>{db.close();dbPromise=null;};
+        resolve(db);
+      };
+    }).catch(error=>{dbPromise=null;throw error;});
+    return dbPromise;
+  }
+  function storageUnavailableMarkup(){
+    return `<div class="empty-state asset-storage-warning"><b>La biblioteca multimedia no pudo abrirse.</b><span>Intenta cargarla de nuevo. Los archivos y carpetas guardados no se han eliminado.</span><button class="btn" type="button" data-asset-retry>Reintentar</button></div>`;
   }
   async function allAssets(){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction('assets','readonly'),req=tx.objectStore('assets').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});}
   async function addAsset(record){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').add(record);tx.oncomplete=()=>resolve(record);tx.onerror=()=>reject(tx.error||new Error('No se pudo guardar el archivo.'));});}
@@ -127,7 +153,7 @@
       const list=(await allAssets()).filter(a=>a.target===target&&String(a.position||'end')===String(position));
       if(!list.length){if(node.classList.contains('article-inline-assets')){node.innerHTML='';return;}node.innerHTML=`<div class="empty-state asset-empty">Todavía no has asociado archivos a esta sección. <button class="btn" data-page="assets">Añadir recursos propios ↗</button></div>`;return;}
       node.innerHTML=`<div class="asset-inline-grid">${list.map(a=>card(a,true)).join('')}</div>`;
-    }catch(e){node.innerHTML=`<div class="pending-stamp">GESTOR LOCAL NO DISPONIBLE</div><p>${esc(e.message)}</p>`;}
+    }catch(e){console.warn('AURION: no se pudo consultar la biblioteca multimedia.',e);node.innerHTML=storageUnavailableMarkup();}
   }
   async function renderLibrary(){
     const grid=$('#assetLibraryGrid');if(!grid)return;
@@ -137,7 +163,7 @@
       const items=list.filter(a=>(type==='all'||fileGroup(a.type)===type)&&(target==='all'||a.target===target)&&(folder==='__none__'?!a.folderId:(!folder||a.folderId===folder))&&(`${a.title} ${a.name} ${a.creator} ${a.note} ${a.category} ${folderPath(folderCache,a.folderId||'')}`).toLowerCase().includes(q));
       $('#assetLibraryCount').textContent=`${items.length} / ${list.length} RECURSOS`;
       grid.innerHTML=items.length?items.sort((a,b)=>String(b.created).localeCompare(String(a.created))).map(a=>card(a)).join(''):`<div class="empty-state">${list.length?'No hay archivos que coincidan con los filtros.':'Tu biblioteca personal está vacía. Selecciona archivos en el panel superior para empezar a crear tu propio repositorio visual y documental.'}</div>`;
-    }catch(e){grid.innerHTML=`<div class="callout"><b>Biblioteca no disponible.</b><p>${esc(e.message)}</p></div>`;}
+    }catch(e){console.warn('AURION: no se pudo cargar la biblioteca multimedia.',e);grid.innerHTML=storageUnavailableMarkup();}
   }
 
   function folderMarkup(folder,folders,assets){
@@ -309,6 +335,14 @@
       }catch(err){toast('No se pudo restaurar el respaldo multimedia',err.message||'Comprueba el ZIP.');}
       finally{e.target.value='';}
     }
+  });
+  document.addEventListener('click',async e=>{
+    const retry=e.target.closest('[data-asset-retry]');if(!retry)return;
+    const grid=retry.closest('#assetLibraryGrid'),targetNode=retry.closest('[data-asset-target]');
+    retry.disabled=true;retry.textContent='Comprobando…';dbPromise=null;
+    if(grid)await renderLibrary();
+    else if(targetNode)await renderTarget(targetNode.dataset.assetTarget,targetNode,targetNode.dataset.assetPosition||'end');
+    else{retry.disabled=false;retry.textContent='Reintentar';}
   });
   document.addEventListener('input',e=>{if(e.target.id==='assetSearch')renderLibrary();});
   document.addEventListener('submit',async e=>{
