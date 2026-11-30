@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b';
+const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-organized-folders';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",
@@ -48,6 +48,9 @@ const ASSETS = [
   "./supabase/migration_v3_ai_guardrails.sql",
   "./SUPABASE_SETUP.md",
   "./GUIA_EDITOR_UNIVERSAL.md",
+  "./supabase/migration_v25_media_folders.sql",
+  "./GUIA_ADMINISTRADOR_V2.5V.md",
+  "./ACTUALIZACION_V2.5V_ORGANIZACION.md",
   "./GUIA_AURION.md",
   "./README.md",
   "./supabase/schema.sql",

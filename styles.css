@@ -537,3 +537,88 @@ body[data-performance="cinematic"] .hero-ring{filter:drop-shadow(0 0 18px rgba(2
 body[data-performance="cinematic"] .hero-core{box-shadow:0 0 48px rgba(210,220,240,.22),inset 0 0 24px rgba(235,240,250,.16)}
 @media(max-width:620px){.storage-health-top{grid-template-columns:1fr 1fr}.storage-health-top>div:last-child{grid-column:1/-1}.storage-health-foot{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.skip-link,.storage-health-track i{transition:none!important}}
+
+
+/* AURION V2.5V · Directorio, guía y organización multimedia */
+.page-actions{flex-wrap:wrap;align-items:center}
+.aurion-global-shortcut{border-color:var(--line2);white-space:nowrap}
+.aurion-nav-priority{font-weight:700}
+.aurion-directory-intro,.aurion-guide-status,.aurion-guide-footer,.aurion-directory-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:14px 0 22px}
+.aurion-directory-intro p,.aurion-guide-status small,.aurion-directory-footer p,.aurion-guide-footer p{color:var(--muted);line-height:1.65;margin:5px 0 0}
+.aurion-directory-group,.aurion-guide-section{margin:22px 0}
+.aurion-directory-group>header{margin-bottom:12px}
+.aurion-directory-group>header h2,.aurion-guide-section h2{font:600 20px var(--display);margin:5px 0 7px}
+.aurion-directory-group>header p{color:var(--muted);margin:0;line-height:1.65}
+.aurion-directory-links,.aurion-directory-characters,.aurion-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.aurion-directory-link,.aurion-directory-character,.aurion-guide-action{display:flex;align-items:center;gap:12px;min-width:0;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);transition:border-color .18s,transform .18s,background .18s}
+.aurion-directory-link:hover,.aurion-directory-character:hover,.aurion-guide-action:hover{border-color:var(--line2);background:var(--panel2);transform:translateY(-1px)}
+.aurion-directory-link>span:nth-child(2),.aurion-directory-character>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.aurion-directory-link b,.aurion-directory-character b,.aurion-guide-action b{font-size:12px}
+.aurion-directory-link small,.aurion-directory-character small,.aurion-guide-action small{color:var(--muted);font-size:10px;line-height:1.5}
+.aurion-directory-link>i,.aurion-directory-character>i,.aurion-guide-action>i{font-style:normal;color:var(--muted)}
+.aurion-directory-symbol{display:grid;place-items:center;flex:0 0 34px;height:34px;border:1px solid var(--line2);border-radius:9px;color:var(--accent);font-size:16px}
+.aurion-directory-books{display:grid;gap:8px}
+.aurion-directory-book{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.aurion-directory-book>summary{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;list-style:none}
+.aurion-directory-book>summary::-webkit-details-marker{display:none}
+.directory-book-number{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line2);border-radius:9px;font:500 13px var(--mono)}
+.aurion-directory-book>summary>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}
+.aurion-directory-book>summary small,.aurion-directory-book>summary em{color:var(--muted);font-size:10px;font-style:normal}
+.aurion-directory-book[open]>summary{border-bottom:1px solid var(--line);background:var(--panel2)}
+.aurion-directory-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px}
+.aurion-directory-chapters>button{display:grid;grid-template-columns:1fr auto;gap:4px 8px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text)}
+.aurion-directory-chapters>button:hover{background:var(--panel2);border-color:var(--line2)}
+.aurion-directory-chapters>button small{grid-column:1/-1;color:var(--muted);font:9px var(--mono)}
+.aurion-directory-chapters>button b{font-size:10px;line-height:1.45}
+.aurion-directory-chapters>button i{align-self:center;color:var(--muted);font-style:normal}
+.aurion-directory-character{padding:8px}
+.aurion-directory-character img{width:42px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.aurion-guide-status>span{font-size:20px;color:var(--green)}
+.aurion-guide-status.is-locked>span{color:var(--gold)}
+.aurion-guide-status>div{flex:1}
+.aurion-guide-section{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.aurion-guide-section ol,.aurion-guide-section ul{padding-left:22px;color:var(--soft);line-height:1.85}
+.aurion-guide-section li{padding-left:3px;margin:5px 0}
+.aurion-guide-grid article{padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.aurion-guide-grid article p{color:var(--muted);font-size:11px;line-height:1.6;margin:6px 0 0}
+.aurion-guide-action{position:relative;padding-right:36px;flex-direction:column;align-items:flex-start;gap:5px}
+.aurion-guide-action i{position:absolute;right:13px;top:13px}
+.aurion-guide-step-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.aurion-guide-step-list article{padding:13px;border-left:2px solid var(--line2);background:var(--bg2);border-radius:0 9px 9px 0}
+.aurion-guide-step-list p{color:var(--muted);font-size:11px;line-height:1.65;margin:6px 0 0}
+.aurion-guide-note{margin:15px 0;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;color:var(--soft);line-height:1.65}
+.aurion-guide-footer{display:block}
+.aurion-folder-manager{margin:20px 0;padding:18px}
+.aurion-folder-breadcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 12px;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--muted)}
+.aurion-crumb{border:0;background:transparent;color:var(--text);padding:3px 0;font-size:11px}
+.aurion-crumb[aria-current="page"]{font-weight:800;color:var(--accent)}
+.aurion-folder-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+.aurion-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.aurion-folder-item{min-width:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+.aurion-folder-open{display:flex;align-items:center;gap:10px;width:100%;padding:4px;border:0;background:transparent;color:var(--text);text-align:left}
+.folder-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:9px;background:var(--panel2);font-size:17px}
+.folder-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.folder-copy b{overflow-wrap:anywhere;font-size:11px}
+.folder-copy small{color:var(--muted);font-size:9px}
+.folder-arrow{font-size:20px;color:var(--muted)}
+.aurion-folder-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.aurion-folder-actions .btn{font-size:10px;padding:6px 9px}
+.aurion-folder-create{display:grid;grid-template-columns:1.2fr 1fr auto;align-items:end;gap:10px;margin:16px 0 8px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+.aurion-folder-empty{margin:10px 0}
+.asset-folder-move{display:flex;flex:1 1 150px;min-width:145px;flex-direction:column;gap:4px}
+.asset-folder-move span{font:9px var(--mono);color:var(--muted)}
+.asset-folder-move select{min-width:0;max-width:100%;border:1px solid var(--line2);border-radius:7px;background:var(--bg2);color:var(--text);padding:7px}
+.asset-folder-label{color:var(--muted);font-size:10px}
+.cloud-media-folder-group{grid-column:1/-1;min-width:0;margin:6px 0 20px}
+.cloud-media-folder-heading{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.cloud-media-folder-heading>span{font-size:18px}
+.cloud-media-folder-heading h3{font-size:12px;margin:0}
+.cloud-media-folder-heading small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.cloud-media-folder-group>.asset-grid{margin:0}
+@media(max-width:760px){
+ .aurion-directory-intro,.aurion-guide-status{align-items:flex-start;flex-direction:column}
+ .aurion-directory-links,.aurion-directory-characters,.aurion-guide-grid,.aurion-directory-chapters,.aurion-guide-step-list,.aurion-folder-grid{grid-template-columns:1fr}
+ .aurion-folder-create{grid-template-columns:1fr}
+ .aurion-global-shortcut{font-size:10px;padding:7px 9px}
+ .aurion-guide-section{padding:13px}
+}

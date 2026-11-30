@@ -1,0 +1,26 @@
+AURION V2.5V — ACTUALIZACIÓN DE ORGANIZACIÓN
+
+ESTE ZIP NO ES EL SITIO COMPLETO. SOLO CONTIENE LOS ARCHIVOS QUE DEBES AÑADIR O REEMPLAZAR.
+
+1) Haz una copia de seguridad de tu repositorio.
+2) Extrae este ZIP en la raíz de tu proyecto AURION, conservando las carpetas.
+3) Acepta reemplazar únicamente los archivos incluidos.
+4) Abre Supabase → SQL Editor y ejecuta una sola vez:
+   supabase/migration_v25_media_folders.sql
+5) Espera a que GitHub Pages publique y abre AURION con Ctrl + F5.
+6) Entra en Mis archivos y recursos → Carpetas independientes y crea una carpeta de prueba.
+7) Comprueba la guía integrada desde el botón «Guía admin».
+
+ARCHIVOS QUE REEMPLAZA:
+index.html, app.js, styles.css, asset-manager.js, supabase-bridge.js, sw.js y aurion-public-supabase.js.
+
+ARCHIVOS NUEVOS:
+supabase/migration_v25_media_folders.sql
+GUIA_ADMINISTRADOR_V2.5V.md
+ACTUALIZACION_V2.5V_ORGANIZACION.md
+
+IMPORTANTE:
+- Mantiene AURION V2.5V.
+- No reemplaza libros, capítulos, datos ni imágenes existentes.
+- No vuelvas a ejecutar las migraciones anteriores; ejecuta solo la nueva migración de carpetas.
+- No se activa IA, ni se añaden claves secretas o servicios de pago.

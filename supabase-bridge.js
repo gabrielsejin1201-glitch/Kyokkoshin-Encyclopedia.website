@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const CONFIG_KEY='kyok-supabase-config-v1';
-  let client=null, currentSession=null, admin=false, adminChecked=false, clientSignature='', recordsChannel=null, connectionState='not-configured', connectionError='', sdkPromise=null;
+  let client=null, currentSession=null, admin=false, adminChecked=false, clientSignature='', recordsChannel=null, connectionState='not-configured', connectionError='', sdkPromise=null, mediaFoldersCache=[];
   const readConfig=()=>{try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch{return {}}};
   const isPrivateKey=key=>{const value=String(key||'').trim();if(/^sb_secret_/i.test(value))return true;try{const part=value.split('.')[1];if(part){const normalized=part.replace(/-/g,'+').replace(/_/g,'/');const payload=JSON.parse(atob(normalized.padEnd(Math.ceil(normalized.length/4)*4,'=')));return payload?.role==='service_role';}}catch{}return false;};
   const validConfig=c=>!!(c?.url&&c?.anonKey&&/^https:\/\//i.test(c.url)&&!isPrivateKey(c.anonKey));
@@ -58,8 +58,24 @@
   async function fetchSections(){const c=await ensureClient();if(!c)return [];const {data,error}=await c.from('archive_sections').select('id,book_id,chapter_id,title,content,status,position,updated_at,is_published,is_deleted').order('position',{ascending:true});if(error)throw error;return data||[];}
   async function saveSection(item){const c=await requireAdmin();const row={id:item.id,book_id:item.bookId,chapter_id:item.chapterId||null,title:item.title,content:item.content,status:item.status,position:item.position||0,is_published:true,is_deleted:!!item.isDeleted,updated_at:new Date().toISOString(),updated_by:currentSession.user.id};if(item.createdBy)row.created_by=item.createdBy;const {error}=await c.from('archive_sections').upsert(row,{onConflict:'id'});if(error)throw error;return true;}
   async function deleteSection(id){const c=await requireAdmin();const {error}=await c.from('archive_sections').update({is_deleted:true,is_published:false,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;return true;}
-  async function fetchMedia(){const c=await ensureClient();if(!c)return [];const {data,error}=await c.from('archive_media').select('id,title,category,description,file_name,mime_type,storage_path,public_url,creator,license,target_type,target_id,chapter_id,book_id,paragraph_index,created_at,updated_at,is_published,is_deleted').order('created_at',{ascending:false});if(error)throw error;return data||[];}
-  async function updateMedia(id,patch={}){const c=await requireAdmin();const allowed={title:String(patch.title||'').trim(),category:String(patch.category||'Recurso'),description:String(patch.description||''),creator:String(patch.creator||''),license:String(patch.license||''),is_published:true,updated_at:new Date().toISOString(),updated_by:currentSession.user.id};if(!allowed.title)throw new Error('El título del recurso no puede quedar vacío.');const {error}=await c.from('archive_media').update(allowed).eq('id',id);if(error)throw error;return true;}
+  async function fetchMedia(){
+    const c=await ensureClient();if(!c)return [];
+    const withFolders='id,title,category,description,file_name,mime_type,storage_path,public_url,creator,license,target_type,target_id,chapter_id,book_id,paragraph_index,folder_id,created_at,updated_at,is_published,is_deleted';
+    const legacy='id,title,category,description,file_name,mime_type,storage_path,public_url,creator,license,target_type,target_id,chapter_id,book_id,paragraph_index,created_at,updated_at,is_published,is_deleted';
+    let result=await c.from('archive_media').select(withFolders).order('created_at',{ascending:false});
+    if(result.error&&/folder_id|column .* does not exist|schema cache/i.test(String(result.error.message||'')))result=await c.from('archive_media').select(legacy).order('created_at',{ascending:false});
+    if(result.error)throw result.error;return (result.data||[]).map(x=>({...x,folder_id:x.folder_id||null}));
+  }
+  async function fetchMediaFolders(){const c=await ensureClient();if(!c)return [];const {data,error}=await c.from('archive_media_folders').select('id,name,description,parent_id,is_deleted,created_at,updated_at').order('name',{ascending:true});if(error)throw error;mediaFoldersCache=data||[];return mediaFoldersCache;}
+  function mediaFolderPath(id){
+    const parts=[],seen=new Set();let current=mediaFoldersCache.find(f=>f.id===id);
+    while(current&&!seen.has(current.id)){seen.add(current.id);parts.unshift(current.name);current=mediaFoldersCache.find(f=>f.id===current.parent_id);}
+    return parts.join(' / ')||'Carpeta compartida';
+  }
+  async function saveMediaFolder(folder={}){const c=await requireAdmin();const name=String(folder.name||'').trim().replace(/\s+/g,' ');if(!name||name.length>70)throw new Error('El nombre de la carpeta debe tener entre 1 y 70 caracteres.');const row={id:String(folder.id||''),name,description:String(folder.description||''),parent_id:folder.parentId||null,is_deleted:false,updated_at:new Date().toISOString(),created_by:currentSession.user.id,updated_by:currentSession.user.id};if(!row.id)throw new Error('La carpeta no tiene identificador.');const {error}=await c.from('archive_media_folders').upsert(row,{onConflict:'id'});if(error)throw error;return row;}
+  async function archiveMediaFolder(id){const c=await requireAdmin();const {error}=await c.from('archive_media_folders').update({is_deleted:true,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);if(error)throw error;mediaFoldersCache=mediaFoldersCache.filter(x=>x.id!==id);return true;}
+  async function restoreMediaFolder(id){const c=await requireAdmin();const {error}=await c.from('archive_media_folders').update({is_deleted:false,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);if(error)throw error;return true;}
+  async function updateMedia(id,patch={}){const c=await requireAdmin();const allowed={title:String(patch.title||'').trim(),category:String(patch.category||'Recurso'),description:String(patch.description||''),creator:String(patch.creator||''),license:String(patch.license||''),is_published:true,updated_at:new Date().toISOString(),updated_by:currentSession.user.id};if(Object.prototype.hasOwnProperty.call(patch,'folderId'))allowed.folder_id=patch.folderId||null;if(!allowed.title)throw new Error('El título del recurso no puede quedar vacío.');let result=await c.from('archive_media').update(allowed).eq('id',id);if(result.error&&Object.prototype.hasOwnProperty.call(allowed,'folder_id')&&/folder_id|column .* does not exist|schema cache/i.test(String(result.error.message||''))){delete allowed.folder_id;if(patch.folderId)throw new Error('Ejecuta supabase/migration_v25_media_folders.sql para guardar carpetas compartidas.');result=await c.from('archive_media').update(allowed).eq('id',id);}if(result.error)throw result.error;return true;}
   async function archiveMedia(id){const c=await requireAdmin();const {error}=await c.from('archive_media').update({is_deleted:true,is_published:false,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);if(error)throw error;return true;}
   async function restoreMedia(id){const c=await requireAdmin();const {error}=await c.from('archive_media').update({is_deleted:false,is_published:true,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);if(error)throw error;return true;}
   async function fetchRecords(){const c=await ensureClient();if(!c)return [];const {data,error}=await c.from('archive_records').select('*').order('updated_at',{ascending:false});if(error)throw error;return data||[];}
@@ -87,14 +103,17 @@
     const chapterId=targetType==='chapter'?targetId:null;
     const bookId=chapterId?chapterId.match(/^b(\d+)-c/)?.[1]?`book-${chapterId.match(/^b(\d+)-c/)[1]}`:null:(meta.bookId||null);
     const row={title:meta.title||file.name,category:meta.category||'Recurso',description:meta.description||'',file_name:file.name,mime_type:file.type||'application/octet-stream',storage_path:path,public_url:publicData.publicUrl,creator:meta.creator||'',license:meta.license||'',target_type:targetType,target_id:targetId,chapter_id:chapterId,book_id:bookId,paragraph_index:meta.position==='end'?0:Number(meta.position)||0,is_published:true,is_deleted:false,updated_at:new Date().toISOString(),created_by:currentSession.user.id};
+    if(meta.folderId)row.folder_id=meta.folderId;
     const {data,error}=await c.from('archive_media').insert(row).select().single();if(error){await c.storage.from('archive-media').remove([path]);throw error;}return data;
   }
   function mediaMarkup(item){
     const title=escapeHtml(item.title||item.file_name||'Recurso'),description=escapeHtml(item.description||''),url=escapeAttr(item.public_url||''),type=String(item.mime_type||''),admin=isAdmin();
-    const editor=admin?`<details class="cloud-media-edit"><summary>Editar metadatos</summary><form data-cloud-media-edit="${escapeAttr(item.id)}"><label>Título<input class="field-input" name="title" maxlength=180 required value="${title}"></label><label>Categoría<input class="field-input" name="category" value="${escapeHtml(item.category||'Recurso')}"></label><label>Descripción<textarea class="field-area" name="description" rows=2>${description}</textarea></label><label>Autor / procedencia<input class="field-input" name="creator" value="${escapeHtml(item.creator||'')}"></label><label>Licencia<input class="field-input" name="license" value="${escapeHtml(item.license||'')}"></label><p class="field-help">PUBLICADO AUTOMÁTICAMENTE · Los cambios de esta ficha se muestran a todos los visitantes.</p><button class="btn primary" type="submit">Guardar metadatos</button></form></details>`:'';
+    const folderName=item.folder_id?mediaFolderPath(item.folder_id):'Sin carpeta';
+    const folderEditor=mediaFoldersCache.filter(f=>!f.is_deleted).sort((a,b)=>a.name.localeCompare(b.name,'es')).map(f=>`<option value="${escapeAttr(f.id)}" ${item.folder_id===f.id?'selected':''}>${escapeHtml(mediaFolderPath(f.id))}</option>`).join('');
+    const editor=admin?`<details class="cloud-media-edit"><summary>Editar metadatos</summary><form data-cloud-media-edit="${escapeAttr(item.id)}"><label>Título<input class="field-input" name="title" maxlength=180 required value="${title}"></label><label>Categoría<input class="field-input" name="category" value="${escapeHtml(item.category||'Recurso')}"></label><label>Descripción<textarea class="field-area" name="description" rows=2>${description}</textarea></label><label>Carpeta independiente<select class="field-input" name="folderId"><option value="">Sin carpeta</option>${folderEditor}</select></label><label>Autor / procedencia<input class="field-input" name="creator" value="${escapeHtml(item.creator||'')}"></label><label>Licencia<input class="field-input" name="license" value="${escapeHtml(item.license||'')}"></label><p class="field-help">Los metadatos y la carpeta se publican para todos los visitantes.</p><button class="btn primary" type="submit">Guardar metadatos</button></form></details>`:'';
     const state=item.is_deleted?'<span class="ue-type-tag">EN PAPELERA</span>':'';
     const actions=admin?(item.is_deleted?`<button class="btn" data-cloud-media-restore="${escapeAttr(item.id)}">Restaurar recurso</button>`:`<button class="btn danger" data-cloud-media-archive="${escapeAttr(item.id)}">Archivar recurso</button>`):'';
-    const footer=`<figcaption class="asset-card-info">${state}<h3>${title}</h3><p>${description}</p><small>${escapeHtml(item.category||'Recurso')} · ${escapeHtml(item.creator||'')} · ${escapeHtml(item.license||'')}</small>${editor}<div class="cloud-media-actions">${actions}</div></figcaption>`;
+    const footer=`<figcaption class="asset-card-info">${state}<h3>${title}</h3><p>${description}</p><small>${escapeHtml(item.category||'Recurso')} · ${escapeHtml(item.creator||'')} · ${escapeHtml(item.license||'')}</small><small class="asset-folder-label">📁 ${escapeHtml(folderName)}</small>${editor}<div class="cloud-media-actions">${actions}</div></figcaption>`;
     if(type.startsWith('image/'))return `<figure class="cloud-media-card ${item.is_deleted?'is-archived':''}"><img src="${url}" alt="${title}" data-expand-image data-image-title="${title}" loading="lazy">${footer}</figure>`;
     if(type.startsWith('audio/'))return `<article class="cloud-media-card ${item.is_deleted?'is-archived':''}"><div class="asset-card-info">${state}<h3>${title}</h3><audio controls preload="none" src="${url}" style="width:100%"></audio><p>${description}</p>${editor}${actions}</div></article>`;
     if(type.startsWith('video/'))return `<article class="cloud-media-card ${item.is_deleted?'is-archived':''}"><video controls preload="metadata" src="${url}" style="width:100%;max-height:220px"></video><div class="asset-card-info">${state}<h3>${title}</h3><p>${description}</p>${editor}${actions}</div></article>`;
@@ -103,15 +122,47 @@
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const escapeAttr=escapeHtml;
   async function renderPageMedia(page,chapterId,characterId){
-    if(!isConfigured())return;const media=await fetchMedia();
-    const publicItems=media.filter(x=>!x.is_deleted&&x.is_published!==false);const visibleItems=isAdmin()?media:publicItems;
-    const gallery=document.querySelector('#cloudMediaGallery');if(page==='multimedia'&&gallery){const items=isAdmin()?media:publicItems;gallery.innerHTML=items.length?items.map(mediaMarkup).join(''):'<div class="empty-state">Todavía no hay archivos compartidos.</div>';}
-    if(page.startsWith('chapter:')&&chapterId){document.querySelectorAll(`[data-cloud-media-target="${CSS.escape(chapterId)}"]`).forEach(slot=>{const pos=slot.dataset.cloudMediaPosition||'end';const items=visibleItems.filter(x=>!x.is_deleted&&(x.target_type==='chapter'?x.target_id===chapterId:x.chapter_id===chapterId)&&String(x.paragraph_index||0)===(pos==='end'?'0':pos));if(items.length)slot.insertAdjacentHTML('beforeend',items.map(mediaMarkup).join(''));});}
-    if(page.startsWith('character:')&&characterId){document.querySelectorAll(`[data-cloud-media-character="${CSS.escape(characterId)}"]`).forEach(slot=>{const items=visibleItems.filter(x=>!x.is_deleted&&x.target_type==='character'&&x.target_id===characterId);if(items.length)slot.insertAdjacentHTML('beforeend',items.map(mediaMarkup).join(''));});}
+    if(!isConfigured())return;
+    const media=await fetchMedia();
+    try{await fetchMediaFolders();}catch(folderError){mediaFoldersCache=[];console.warn('AURION: no se pudieron cargar las carpetas multimedia. Ejecuta la migración de carpetas.',folderError);}
+    const publicItems=media.filter(x=>!x.is_deleted&&x.is_published!==false);
+    const visibleItems=isAdmin()?media:publicItems;
+    const withFolder=item=>({...item,folder_name:item.folder_id?mediaFolderPath(item.folder_id):'Sin carpeta'});
+    const gallery=document.querySelector('#cloudMediaGallery');
+    if(page==='multimedia'&&gallery){
+      const items=(isAdmin()?media:publicItems).map(withFolder);
+      if(!items.length)gallery.innerHTML='<div class="empty-state">Todavía no hay archivos compartidos.</div>';
+      else {
+        const groups=new Map();
+        for(const item of items){const key=item.folder_id||'__none__';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
+        const ordered=[...groups.entries()].sort((a,b)=>{
+          const an=a[0]==='__none__'?'Sin carpeta':mediaFolderPath(a[0]);
+          const bn=b[0]==='__none__'?'Sin carpeta':mediaFolderPath(b[0]);
+          return an.localeCompare(bn,'es');
+        });
+        gallery.innerHTML=ordered.map(([id,rows])=>{
+          const title=id==='__none__'?'Sin carpeta':mediaFolderPath(id);
+          return `<section class="cloud-media-folder-group"><div class="cloud-media-folder-heading"><span>▰</span><div><h3>${escapeHtml(title)}</h3><small>${rows.length} recurso(s)</small></div></div><div class="asset-grid">${rows.map(mediaMarkup).join('')}</div></section>`;
+        }).join('');
+      }
+    }
+    if(page.startsWith('chapter:')&&chapterId){
+      document.querySelectorAll(`[data-cloud-media-target="${CSS.escape(chapterId)}"]`).forEach(slot=>{
+        const pos=slot.dataset.cloudMediaPosition||'end';
+        const items=visibleItems.filter(x=>!x.is_deleted&&(x.target_type==='chapter'?x.target_id===chapterId:x.chapter_id===chapterId)&&String(x.paragraph_index||0)===(pos==='end'?'0':pos)).map(withFolder);
+        if(items.length)slot.insertAdjacentHTML('beforeend',items.map(mediaMarkup).join(''));
+      });
+    }
+    if(page.startsWith('character:')&&characterId){
+      document.querySelectorAll(`[data-cloud-media-character="${CSS.escape(characterId)}"]`).forEach(slot=>{
+        const items=visibleItems.filter(x=>!x.is_deleted&&x.target_type==='character'&&x.target_id===characterId).map(withFolder);
+        if(items.length)slot.insertAdjacentHTML('beforeend',items.map(mediaMarkup).join(''));
+      });
+    }
   }
   document.addEventListener('submit',async e=>{
     const form=e.target.closest('[data-cloud-media-edit]');if(!form)return;e.preventDefault();
-    try{await updateMedia(form.dataset.cloudMediaEdit,{title:form.elements.title.value,category:form.elements.category.value,description:form.elements.description.value,creator:form.elements.creator.value,license:form.elements.license.value});window.ArchiveApp?.notify?.('Recurso actualizado','Los metadatos se sincronizaron con Supabase.');await window.ArchiveApp?.syncCloudPublic?.();}
+    try{await updateMedia(form.dataset.cloudMediaEdit,{title:form.elements.title.value,category:form.elements.category.value,description:form.elements.description.value,creator:form.elements.creator.value,license:form.elements.license.value,folderId:form.elements.folderId?.value||null});window.ArchiveApp?.notify?.('Recurso actualizado','Los metadatos se sincronizaron con Supabase.');await window.ArchiveApp?.syncCloudPublic?.();}
     catch(err){window.ArchiveApp?.notify?.('No se pudo actualizar el recurso',err.message);}
   });
   document.addEventListener('click',async e=>{
@@ -121,5 +172,5 @@
     try{if(archive)await archiveMedia(id);else await restoreMedia(id);window.ArchiveApp?.notify?.(archive?'Recurso archivado':'Recurso restaurado','El archivo permanece en el almacenamiento y puede recuperarse.');await window.ArchiveApp?.syncCloudPublic?.();}
     catch(err){window.ArchiveApp?.notify?.('No se pudo cambiar el recurso',err.message);}
   });
-  window.ArchiveCloud={getConfig,isConfigured,isConnected,connectionInfo,isAdmin,configure,initialize,getSessionInfo,signIn,signOut,fetchContentEdits,saveContentEdit,fetchSections,saveSection,deleteSection,fetchMedia,uploadMedia,updateMedia,archiveMedia,restoreMedia,fetchRecords,saveRecord,fetchRecordRevisions,fetchV2Relations,saveV2Relation,archiveV2Relation,restoreV2Relation,fetchV2Sources,saveV2Source,archiveV2Source,restoreV2Source,saveV2Snapshot,fetchV2Snapshots,subscribeRecords,renderPageMedia,invokeEditorialAssistant};
+  window.ArchiveCloud={getConfig,isConfigured,isConnected,connectionInfo,isAdmin,configure,initialize,getSessionInfo,signIn,signOut,fetchContentEdits,saveContentEdit,fetchSections,saveSection,deleteSection,fetchMedia,fetchMediaFolders,saveMediaFolder,archiveMediaFolder,restoreMediaFolder,uploadMedia,updateMedia,archiveMedia,restoreMedia,fetchRecords,saveRecord,fetchRecordRevisions,fetchV2Relations,saveV2Relation,archiveV2Relation,restoreV2Relation,fetchV2Sources,saveV2Source,archiveV2Source,restoreV2Source,saveV2Snapshot,fetchV2Snapshots,subscribeRecords,renderPageMedia,invokeEditorialAssistant};
 })();
