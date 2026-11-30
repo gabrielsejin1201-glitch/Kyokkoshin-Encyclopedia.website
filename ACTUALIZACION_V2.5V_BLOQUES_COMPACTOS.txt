@@ -1,0 +1,23 @@
+AURION V2.5V — ACTUALIZACIÓN DE BLOQUES COMPACTOS
+
+OBJETIVO
+- Compacta márgenes, tarjetas, paneles y espacios entre apartados.
+- Convierte los apartados editoriales en bloques desplegables independientes.
+- En el modo inicial «Bloques compactos», cada apartado aparece cerrado y muestra solo su título.
+- Incluye controles para abrir o cerrar todos los bloques.
+- Conserva el texto original y las funciones de edición/exportación.
+
+ARCHIVOS INCLUIDOS
+- app.js: modo compacto, bloques desplegables y controles de lectura.
+- index.html: carga la hoja de estilos compacta.
+- sw.js: versión nueva de caché y precarga del nuevo estilo.
+- aurion-compact-layout.css: estilos compactos y diseño de bloques.
+
+INSTALACIÓN
+1. Descomprime el ZIP en la raíz del repositorio GitHub (la carpeta que contiene el index.html principal).
+2. Agrega aurion-compact-layout.css.
+3. Reemplaza app.js, index.html y sw.js por los archivos de este ZIP.
+4. Haz Commit changes en la rama main.
+5. Espera a que GitHub Pages termine la publicación y recarga con Ctrl + F5.
+
+No requiere SQL ni cambios en Supabase. No elimines archivos que no estén incluidos aquí.

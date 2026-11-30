@@ -7,7 +7,7 @@
   const safeJSON = (key, fallback) => { try { const v=JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } };
   const BACKUP_STORAGE_KEYS = ['archive-universal-records-v1','archive-universal-revisions-v1','archive-v2-workspace-v1','archive-knowledge-workspace-v2','aurion.lote06.workspace.v1','aurion.lote07.workspace.v1','aurion.lote08.workspace.v1','aurion-nav-groups','archive-ue-open-record','archive-upload-target','kyokkoshin-v2-workspace','kyokkoshin-editorial-assistant-drafts-v1','aurion-ai-local-proposals-v1','archive-atlas-energy-layers-v1','archive-primary-emblem','archive-custom-ambient-id'];
   const BACKUP_STORAGE_PREFIXES = ['archive-custom-sfx-'];
-  const DEFAULT_SETTINGS = {theme:'dark',density:'compact',motion:'full',performance:'balanced',sidebar:false,right:true,topbar:true,taskbar:true,statusbar:true,sound:false,ambient:false,master:0.92,uiVolume:0.92,musicVolume:0.82,brightness:100,language:'es',readingMode:'structured'};
+  const DEFAULT_SETTINGS = {theme:'dark',density:'compact',motion:'full',performance:'balanced',sidebar:false,right:true,topbar:true,taskbar:true,statusbar:true,sound:false,ambient:false,master:0.92,uiVolume:0.92,musicVolume:0.82,brightness:100,language:'es',readingMode:'compact'};
   const store = {
     settings: safeJSON('archive-settings', DEFAULT_SETTINGS),
     progress: safeJSON('archive-progress', {visited:[],visitedBooks:[],discoveries:[],completed:[]}),
@@ -26,6 +26,15 @@
   // Normaliza datos locales antiguos o dañados sin descartar campos compatibles.
   const isRecord = value => !!value && typeof value === 'object' && !Array.isArray(value);
   store.settings = {...DEFAULT_SETTINGS, ...(isRecord(store.settings) ? store.settings : {})};
+  // V2.5V compact-layout migration: conserva preferencias personalizadas y actualiza el antiguo modo estructurado por defecto.
+  try {
+    const migrationKey = 'aurion-compact-layout-default-v1';
+    if (localStorage.getItem(migrationKey) !== 'done') {
+      if (store.settings.readingMode === 'structured') store.settings.readingMode = 'compact';
+      localStorage.setItem('archive-settings', JSON.stringify(store.settings));
+      localStorage.setItem(migrationKey, 'done');
+    }
+  } catch (error) { console.warn('No se pudo guardar la preferencia compacta inicial.', error); }
   store.progress = {...{visited:[],visitedBooks:[],discoveries:[],completed:[]}, ...(isRecord(store.progress) ? store.progress : {})};
   ['visited','visitedBooks','discoveries','completed'].forEach(key => { if (!Array.isArray(store.progress[key])) store.progress[key]=[]; });
   ['favorites','recent','drafts','sources','remoteImages','workspace','history','customSections'].forEach(key => { if (!Array.isArray(store[key])) store[key]=[]; });
@@ -219,7 +228,44 @@
     const guideShortcut=page==='admin-guide'?'':`<button class="btn aurion-global-shortcut" data-page="admin-guide" title="Guía de administración y navegación">? Guía admin</button>`;
     return `<div class="page-topline"><div class="breadcrumb">ALIANZA <span>/</span> ${esc(label.toUpperCase())}</div><div class="page-actions">${directoryShortcut}${guideShortcut}${actions}</div></div>`;
   }
-  function readingModeControls(){const mode=store.settings.readingMode||'structured';return `<div class="reading-mode-switch" role="group" aria-label="Estilo de lectura"><span class="reading-mode-label">ESTILO DE LECTURA</span><button class="reading-mode-btn ${mode==='continuous'?'active':''}" data-action="set-reading-mode" data-mode="continuous" aria-pressed="${mode==='continuous'}">≡ Texto continuo</button><button class="reading-mode-btn ${mode==='structured'?'active':''}" data-action="set-reading-mode" data-mode="structured" aria-pressed="${mode==='structured'}">✧ Párrafos separados</button></div>`;}
+  function readingModeControls(){
+    const mode=store.settings.readingMode||'compact';
+    return `<div class="reading-mode-switch" role="group" aria-label="Estilo de lectura">
+      <span class="reading-mode-label">PRESENTACIÓN DEL CONTENIDO</span>
+      <button class="reading-mode-btn ${mode==='compact'?'active':''}" data-action="set-reading-mode" data-mode="compact" aria-pressed="${mode==='compact'}">▦ Bloques compactos</button>
+      <button class="reading-mode-btn ${mode==='structured'?'active':''}" data-action="set-reading-mode" data-mode="structured" aria-pressed="${mode==='structured'}">✧ Apartados abiertos</button>
+      <button class="reading-mode-btn ${mode==='continuous'?'active':''}" data-action="set-reading-mode" data-mode="continuous" aria-pressed="${mode==='continuous'}">≡ Texto continuo</button>
+      <span class="reading-mode-actions"><button class="reading-mode-btn reading-mode-utility" data-action="editorial-open-all">Abrir todos</button><button class="reading-mode-btn reading-mode-utility" data-action="editorial-close-all">Cerrar todos</button></span>
+    </div>`;
+  }
+  function applyCompactEditorialBlocks(root=$('#pageContainer')){
+    if(!root)return;
+    const shouldCollapse=store.settings.readingMode==='compact';
+    [...root.querySelectorAll('.article-body .article-section')].forEach((section,index)=>{
+      if(section.matches('details.compact-editorial-block')){section.open=!shouldCollapse;return;}
+      const heading=[...section.children].find(child=>child.classList?.contains('article-section-heading'))||section.querySelector('.article-section-heading');
+      const block=document.createElement('details');
+      block.className=[...section.classList,'compact-editorial-block'].filter(Boolean).join(' ');
+      block.open=!shouldCollapse;
+      block.dataset.compactEditorial='true';
+      if(section.id)block.id=section.id;
+      const summary=document.createElement('summary');
+      summary.className='article-section-heading compact-editorial-summary';
+      if(heading){
+        while(heading.firstChild)summary.appendChild(heading.firstChild);
+        heading.remove();
+      }else{
+        const label=document.createElement('span');label.className='micro-label';label.textContent=`APARTADO ${String(index+1).padStart(2,'0')}`;
+        const title=document.createElement('h3');title.textContent=`Desarrollo ${index+1}`;
+        summary.append(label,title);
+      }
+      const content=document.createElement('div');content.className='compact-editorial-content';
+      while(section.firstChild)content.appendChild(section.firstChild);
+      block.append(summary,content);
+      section.replaceWith(block);
+    });
+  }
+
   function bookCard(b){const visible=b.chapters.filter(c=>!c.__archived);const read=visible.filter(c=>store.progress.visited.includes(c.id)).length;return `<button class="book-card" data-number="${String(b.number).padStart(2,'0')}" data-open-book="${b.id}"><span class="book-index">LIBRO ${String(b.number).padStart(2,'0')} / 10</span><strong>${esc(b.name)}</strong><small>${esc(b.subtitle)}</small><div class="book-progress"><i style="width:${read*10}%"></i></div></button>`;}
   function statusPill(s){const cls=s==='Confirmado'?'confirmed':s==='Interpretativo'?'interpretive':'pending';return `<span class="status-pill ${cls}">${esc(s)}</span>`;}
   function chapterSectionsHtml(c,b){
@@ -317,9 +363,8 @@
       ${readerNav}<div class="article-intro" style="background-image:linear-gradient(90deg,rgba(7,9,13,.96),rgba(7,9,13,.72)),url('${chapterBackdrop}')"><span class="kicker">LIBRO ${String(b.number).padStart(2,'0')} · CAPÍTULO ${String(c.number).padStart(2,'0')}</span><h1 class="page-title">${esc(c.title)}</h1><p class="page-description">${esc(b.name)} · ${esc(b.subtitle)}</p><div class="article-intro-meta"><span>EXPEDIENTE ${c.id.toUpperCase()}</span>${statusPill(c.status)}<span>${Math.max(18,visibleEdit?.paragraphs?.length||0)} BLOQUES DE DESARROLLO</span></div></div>
       <div class="article-layout"><article class="article-body"><div class="article-toolbar"><span class="micro-label">DOCUMENTO CENTRAL · ${esc(c.id.toUpperCase())}</span><div style="display:flex;gap:7px;flex-wrap:wrap">${window.ArchiveCloud?.isAdmin?.()?chapterEditButton:''}<button class="btn" data-page="assets" data-target="chapter:${c.id}">＋ Añadir mis archivos</button></div></div>${readingModeControls()}${sections}${customSectionsHtml(b.id,c.id)}
         <div class="note-box"><p><strong>Control de canon.</strong> Este capítulo figura como ${esc(c.status)}. Los datos no establecidos se mantienen marcados como PENDIENTE y no se completan con suposiciones.</p></div>
-        <h2>Preguntas de investigación</h2><ul>${c.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
-        <h2>Relaciones documentales</h2><p>Estas referencias permiten ampliar el tema sin duplicar su entrada central. Selecciona cualquier registro para abrirlo directamente.</p>
-        <div class="doc-list">${rel.length?rel.map(x=>{const rb=D.books.find(z=>z.chapters.some(k=>k.id===x.id));return `<div class="doc-row" role="button" tabindex="0" data-open-chapter="${x.id}"><div class="doc-icon">↗</div><div class="doc-main"><strong>${esc(x.title)}</strong><small>LIBRO ${rb.number} · ${esc(rb.name)}</small></div>${statusPill(x.status)}</div>`}).join(''):`<div class="empty-state">Las referencias específicas se incorporarán conforme se complete la documentación.</div>`}</div>
+        <details class="compact-extra-block" ${store.settings.readingMode==='compact'?'':'open'}><summary><span class="compact-extra-kicker">CONSULTA</span><strong>Preguntas de investigación</strong><small>${c.questions.length} elementos</small></summary><div class="compact-extra-content"><ul>${c.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div></details>
+        <details class="compact-extra-block" ${store.settings.readingMode==='compact'?'':'open'}><summary><span class="compact-extra-kicker">CONEXIONES</span><strong>Relaciones documentales</strong><small>${rel.length} registros</small></summary><div class="compact-extra-content"><p>Estas referencias permiten ampliar el tema sin duplicar su entrada central. Selecciona cualquier registro para abrirlo directamente.</p><div class="doc-list">${rel.length?rel.map(x=>{const rb=D.books.find(z=>z.chapters.some(k=>k.id===x.id));return `<div class="doc-row" role="button" tabindex="0" data-open-chapter="${x.id}"><div class="doc-icon">↗</div><div class="doc-main"><strong>${esc(x.title)}</strong><small>LIBRO ${rb?.number||'—'} · ${esc(rb?.name||'Registro relacionado')}</small></div>${statusPill(x.status)}</div>`}).join(''):`<div class="empty-state">Las referencias específicas se incorporarán conforme se complete la documentación.</div>`}</div></div></details>
         <section class="custom-asset-section" data-asset-target="chapter:${c.id}" data-asset-position="end" data-cloud-media-target="${c.id}" data-cloud-media-position="end"><h2>Material complementario del investigador</h2><span class="pending-stamp">CARGANDO ARCHIVOS</span></section>
         <h2>Notas de investigación</h2><textarea class="field-area" id="chapterNotes" placeholder="Añade notas privadas para este registro…">${esc(notes)}</textarea><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn primary" data-action="save-notes" data-id="${c.id}">Guardar notas localmente</button></div>
       </article><aside class="article-aside"><h4>ÍNDICE DEL EXPEDIENTE</h4><button data-scroll="#">↑ Inicio del artículo</button><button data-scroll=".article-section:nth-of-type(2)">Contexto</button><button data-scroll=".article-section:nth-of-type(8)">Funcionamiento</button><button data-scroll=".doc-list">Relaciones</button><button data-scroll="#chapterNotes">Notas</button><div style="height:10px"></div><h4>DOCUMENTACIÓN</h4><p style="font-size:8px;line-height:1.7;color:var(--muted)">Desarrollo editorial ampliado: 18 bloques sustanciales. Los datos no proporcionados conservan el sello PENDIENTE.</p></aside></div>${readerNav}`;
@@ -722,6 +767,7 @@
     window.ArchiveUniversal?.appendModuleRecords?.(page,$('#pageContainer'));
     window.ARCHIVE_EDITORIAL?.appendModuleSections?.(page,$('#pageContainer'));
     if(window.ArchiveAssets?.afterRender) window.ArchiveAssets.afterRender(page, activeChapter?.id||activeCharacter?.id||null);
+    applyCompactEditorialBlocks($('#pageContainer'));
     if(window.ArchiveCloud?.renderPageMedia) window.ArchiveCloud.renderPageMedia(page,activeChapter?.id||null,activeCharacter?.id||null).catch(()=>{});
     if(page==='advanced-search')updateAdvancedResults();
     if(page==='terminal')window.ArchiveDevCore?.afterRender?.(page).catch(err=>console.error('Development Core:',err));
@@ -965,7 +1011,19 @@
       case 'refresh-storage':updateStorageHealth();break;
       case 'edit-chapter':openChapterEditor(id);break;
       case 'export-content-edits':makeBackup();break;
-      case 'set-reading-mode':store.settings.readingMode=el.dataset.mode==='continuous'?'continuous':'structured';persist();applySettings();renderPage();toast('Estilo de lectura actualizado',store.settings.readingMode==='continuous'?'Texto continuo':'Párrafos separados');break;
+      case 'set-reading-mode':{
+        const requested=el.dataset.mode;
+        store.settings.readingMode=['compact','structured','continuous'].includes(requested)?requested:'compact';
+        persist();applySettings();renderPage();
+        toast('Presentación actualizada',store.settings.readingMode==='compact'?'Bloques compactos':store.settings.readingMode==='continuous'?'Texto continuo':'Apartados abiertos');
+        break;
+      }
+      case 'editorial-open-all':
+        $$('#pageContainer details.compact-editorial-block, #pageContainer details.compact-extra-block').forEach(block=>{block.open=true;});
+        break;
+      case 'editorial-close-all':
+        $$('#pageContainer details.compact-editorial-block, #pageContainer details.compact-extra-block').forEach(block=>{block.open=false;});
+        break;
       case 'research-mode':toggleResearchMode();break;
       case 'save-workspace':saveWorkspace();break;
       case 'restore-workspace':restoreWorkspace();break;

@@ -1,0 +1,104 @@
+/* AURION V2.5V — Compactación editorial y bloques plegables */
+#pageContainer .section-heading{margin-top:19px;margin-bottom:9px;gap:8px}
+#pageContainer .section-heading h2{font-size:15px}
+#pageContainer .page-banner{padding:18px 20px;margin-bottom:12px}
+#pageContainer .panel{padding:13px}
+#pageContainer .panel-head{margin-bottom:9px}
+#pageContainer .detail-grid{gap:7px}
+#pageContainer .detail-cell{padding:9px}
+#pageContainer .tool-grid{gap:8px}
+#pageContainer .tool-card{padding:12px;min-height:116px}
+#pageContainer .stat-card{padding:11px;min-height:78px}
+#pageContainer .book-card{padding:12px;min-height:116px}
+#pageContainer .book-card strong{margin:8px 0 5px}
+#pageContainer .quick-tools{gap:6px}
+#pageContainer .quick-tool{padding:9px 7px;min-height:62px}
+#pageContainer .doc-row{gap:9px;padding:8px 0}
+#pageContainer .article-body{padding:15px}
+#pageContainer .article-toolbar{margin-bottom:8px}
+
+/* Each editorial subsection becomes an independent disclosure block. */
+.article-body details.compact-editorial-block{
+  display:block;min-width:0;margin:7px 0;padding:0;overflow:hidden;
+  border:1px solid var(--line);border-radius:9px;
+  background:linear-gradient(120deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  scroll-margin-top:72px;
+}
+.article-body details.compact-editorial-block:nth-of-type(3n+2){
+  background:linear-gradient(115deg,rgba(201,180,122,.045),rgba(255,255,255,.012));
+}
+.article-body details.compact-editorial-block>summary.compact-editorial-summary{
+  display:flex;align-items:center;gap:9px;min-width:0;min-height:43px;
+  margin:0;padding:10px 12px;cursor:pointer;list-style:none;
+  border:0;background:transparent;
+}
+.article-body details.compact-editorial-block>summary::-webkit-details-marker{display:none}
+.article-body details.compact-editorial-block>summary::marker{content:""}
+.article-body details.compact-editorial-block>summary::after{
+  content:"＋";display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;
+  margin-left:auto;border:1px solid var(--line);border-radius:6px;
+  color:var(--gold);font:12px var(--mono);background:rgba(255,255,255,.025);
+}
+.article-body details.compact-editorial-block[open]>summary::after{content:"−"}
+.article-body details.compact-editorial-block>summary>span:first-child{
+  flex:0 0 auto;font:8px var(--mono);letter-spacing:.06em;color:var(--gold);
+  border:1px solid rgba(201,180,122,.24);border-radius:5px;padding:4px 6px;
+  background:rgba(201,180,122,.05);min-width:0;
+}
+.article-body details.compact-editorial-block>summary h3{
+  min-width:0;margin:0;color:var(--text);font:600 11px/1.4 var(--display);
+  overflow-wrap:anywhere;
+}
+.article-body details.compact-editorial-block>.compact-editorial-content{
+  min-width:0;padding:0 13px 12px;border-top:1px solid rgba(210,220,235,.07);
+}
+.article-body details.compact-editorial-block>.compact-editorial-content>p:first-child{margin-top:10px}
+.article-body details.compact-editorial-block .article-inline-assets{margin-top:10px}
+
+/* Compact is the default mode; text appears only after opening its block. */
+body[data-reading="compact"] #pageContainer .article-body{padding:12px}
+body[data-reading="compact"] #pageContainer .article-body details.compact-editorial-block{margin:6px 0}
+body[data-reading="compact"] #pageContainer .article-body details.compact-editorial-block>summary{min-height:40px;padding:8px 10px}
+body[data-reading="compact"] #pageContainer .article-body details.compact-editorial-block>.compact-editorial-content{padding:0 11px 10px}
+body[data-reading="compact"] #pageContainer .article-body details.compact-editorial-block p{font-size:10px;line-height:1.72;margin:9px 0 7px}
+
+/* Auxiliary chapter sections: research questions and related records. */
+.compact-extra-block{
+  display:block;margin:8px 0;border:1px solid var(--line);border-radius:9px;
+  background:rgba(255,255,255,.018);overflow:hidden;
+}
+.compact-extra-block>summary{
+  display:flex;align-items:center;gap:9px;min-height:42px;padding:9px 11px;
+  cursor:pointer;list-style:none;
+}
+.compact-extra-block>summary::-webkit-details-marker{display:none}
+.compact-extra-block>summary::marker{content:""}
+.compact-extra-block>summary::after{content:"＋";margin-left:auto;color:var(--gold);font:12px var(--mono)}
+.compact-extra-block[open]>summary::after{content:"−"}
+.compact-extra-kicker{font:8px var(--mono);letter-spacing:.08em;color:var(--gold);border:1px solid rgba(201,180,122,.22);border-radius:4px;padding:4px 6px}
+.compact-extra-block>summary strong{font:600 11px var(--display);color:var(--text)}
+.compact-extra-block>summary small{font:8px var(--mono);color:var(--muted)}
+.compact-extra-content{padding:0 12px 11px;border-top:1px solid rgba(210,220,235,.07)}
+.compact-extra-content>ul{margin:10px 0 0;padding-left:20px}
+.compact-extra-content li{font-size:10px;line-height:1.7;color:var(--soft);margin:4px 0}
+.compact-extra-content>p{font-size:10px;line-height:1.7;color:var(--muted);margin:10px 0}
+
+/* Controls for switching the presentation without changing any content. */
+.reading-mode-switch{justify-content:flex-start;gap:6px;padding:8px 9px;margin:9px 0}
+.reading-mode-label{width:100%;margin:0 0 2px}
+.reading-mode-actions{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.reading-mode-btn{padding:6px 8px;font-size:8px}
+.reading-mode-utility{opacity:.82}
+
+@media(max-width:760px){
+  #pageContainer .page-banner{padding:15px;margin-bottom:10px}
+  #pageContainer .panel{padding:11px}
+  #pageContainer .article-body{padding:10px}
+  .article-body details.compact-editorial-block>summary.compact-editorial-summary{gap:7px;padding:9px}
+  .article-body details.compact-editorial-block>summary>span:first-child{font-size:7px;padding:4px 5px}
+  .article-body details.compact-editorial-block>summary h3{font-size:10px}
+  .reading-mode-actions{margin-left:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .article-body details.compact-editorial-block,.compact-extra-block{scroll-behavior:auto}
+}

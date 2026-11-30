@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v25v-spanish-ui-20261130-responsive-layout';
+const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-compact-layout';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",
@@ -11,6 +11,7 @@ const ASSETS = [
   "./aurion-lote07.css",
   "./aurion-lote08.css",
   "./aurion-responsive-fix.css",
+  "./aurion-compact-layout.css",
   "./archive-knowledge-v2.css",
   "./editorial-assistant.css",
   "./data.js",
@@ -49,7 +50,6 @@ const ASSETS = [
   "./supabase/migration_v3_ai_guardrails.sql",
   "./SUPABASE_SETUP.md",
   "./GUIA_EDITOR_UNIVERSAL.md",
-  "./supabase/migration_v25_media_folders.sql",
   "./GUIA_ADMINISTRADOR_V2.5V.md",
   "./ACTUALIZACION_V2.5V_ORGANIZACION.md",
   "./GUIA_AURION.md",
