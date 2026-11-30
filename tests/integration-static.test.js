@@ -60,7 +60,7 @@ test('las ocho imágenes de personaje están presentes y Dream Catcher usa lienz
 
 test('la caché de aplicación se renueva con la entrega V2.5V reforzada', () => {
   const sw = read('sw.js');
-  assert.match(sw, /aurion-archive-v25v-spanish-ui-20261129b/);
+  assert.match(sw, /aurion-archive-v275-spanish-ui-20261130b-network-atlas-r1/);
   assert.ok(sw.includes('MATRIZ_100_REQUISITOS_RECONSTRUIDA.md'));
   assert.ok(sw.includes('AURION_V2.5V_QA.md')); // añadido al precache final
   assert.ok(sw.includes('docs/historial/informes-lotes/LOTE_03_RESULTADOS.md') === false);

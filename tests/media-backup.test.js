@@ -66,10 +66,10 @@ test('V2.5V actualiza la caché PWA, la guía y los metadatos de versión', () =
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const guide = fs.readFileSync(path.join(root, 'GUIA_AURION.md'), 'utf8');
-  assert.match(sw, /aurion-archive-v25v-spanish-ui/);
+  assert.match(sw, /aurion-archive-v275-spanish-ui/);
   assert.match(sw, /\.\/media-backup\.js/);
   assert.match(sw, /AURION_V2\.5V_QA\.md/);
-  assert.match(html, /V2\.5V/);
-  assert.equal(manifest.version, '2.5V');
+  assert.match(html, /V2\.7\.5/);
+  assert.equal(manifest.version, '2.7.5');
   assert.match(guide, /Respaldo de archivos multimedia/);
 });

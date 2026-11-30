@@ -10,12 +10,12 @@ test('la edición visible y la caché PWA identifican AURION V2.5V', () => {
   const version = read('VERSION.txt');
   const app = read('app.js');
   const sw = read('sw.js');
-  assert.match(html, /V2\.5V/);
-  assert.match(version, /Versión visible: V2\.5V/);
-  assert.match(app, /EDICIÓN VIGENTE · 2\.5V/);
-  assert.match(app, /SISTEMA DOCUMENTAL · EDICIÓN 2\.5V/);
+  assert.match(html, /V2\.7\.5/);
+  assert.match(version, /Versión visible: V2\.7\.5/);
+  assert.match(app, /EDICIÓN ACTUAL · 2\.7\.5/);
+  assert.match(app, /SISTEMA DOCUMENTAL · EDICIÓN 2\.7\.5/);
   assert.doesNotMatch(app, /SISTEMA DOCUMENTAL · EDICIÓN 2\.2/);
-  assert.match(sw, /aurion-archive-v25v-spanish-ui/);
+  assert.match(sw, /aurion-archive-v275-spanish-ui/);
   assert.match(sw, /\.\/media-backup\.js/);
 });
 

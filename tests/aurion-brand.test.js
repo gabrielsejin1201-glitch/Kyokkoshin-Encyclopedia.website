@@ -7,7 +7,7 @@ const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 
 test('AURION es la identidad visible de aplicación y universo Kyokkōshin conserva su identidad', () => {
   const html = read('index.html');
-  assert.match(html, /<title>AURION — Archivo del Equilibrio · V2\.5V<\/title>/);
+  assert.match(html, /<title>AURION — Archivo del Equilibrio · V2\.7\.5<\/title>/);
   assert.match(html, /<strong>AURION<\/strong>/);
   assert.match(html, /Kyokkōshin/);
 });

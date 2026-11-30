@@ -40,7 +40,7 @@ test('la restauración valida la estructura antes de modificar el estado y pide 
 
 test('el Service Worker separa su caché, usa fallback de navegación y no entrega HTML a recursos ausentes',()=>{
   const sw=read('sw.js');
-  assert.match(sw,/aurion-archive-v25v-spanish-ui-/);
+  assert.match(sw,/aurion-archive-v275-spanish-ui-/);
   assert.match(sw,/key\.startsWith\(CACHE_PREFIX\)/);
   assert.match(sw,/request\.mode\s*===\s*'navigate'/);
   assert.match(sw,/new Response\('Recurso no disponible sin conexión\.'/);
@@ -63,10 +63,10 @@ test('los perfiles de rendimiento son distintos y mantienen una opción equilibr
   assert.match(css,/body\[data-performance="cinematic"\]/);
 });
 
-test('la edición y documentación coinciden en V2.5V',()=>{
+test('la edición y documentación coinciden en V2.7.5',()=>{
   const html=read('index.html'),version=read('VERSION.txt'),manifest=JSON.parse(read('manifest.webmanifest'));
-  assert.match(html,/V2\.5V/);
-  assert.match(version,/Versión visible: V2\.5V/);
-  assert.equal(manifest.version,'2.5V');
+  assert.match(html,/V2\.7\.5/);
+  assert.match(version,/Versión visible: V2\.7\.5/);
+  assert.equal(manifest.version,'2.7.5');
   for(const file of ['AURION_V2.5V_CAMBIOS.md','AURION_V2.5V_QA.md','AURION_V2.5V_PENDIENTES.md','GUIA_AURION.md','GUIA_EDITOR_UNIVERSAL.md']) assert.ok(fs.existsSync(path.join(root,file)),`falta ${file}`);
 });

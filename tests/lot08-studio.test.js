@@ -63,7 +63,7 @@ test('traducciones y presets se guardan en un espacio local independiente',()=>{
 
 test('el service worker tiene una caché V2.5V reforzada y no duplica entradas del lote 08',()=>{
  const sw=read('sw.js');
- assert.match(sw,/aurion-archive-v25v-spanish-ui-/);
+ assert.match(sw,/aurion-archive-v275-spanish-ui-/);
  assert.equal((sw.match(/\.\/aurion-lote08\.js/g)||[]).length,1);
  assert.equal((sw.match(/\.\/aurion-lote08\.css/g)||[]).length,1);
 });

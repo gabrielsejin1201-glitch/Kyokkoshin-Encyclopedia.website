@@ -100,7 +100,7 @@ test('la navegación principal expone los seis módulos base y la versión 2.5V'
     assert.match(html, new RegExp(`data-page="${page}"`));
     assert.ok(app.includes(`'${page}'`));
   }
-  assert.match(html, /<strong>AURION<\/strong>[\s\S]*ARCHIVO DEL EQUILIBRIO[\s\S]*V2\.5V/);
+  assert.match(html, /<strong>AURION<\/strong>[\s\S]*ARCHIVO DEL EQUILIBRIO[\s\S]*V2\.7\.5/);
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.name, 'AURION — Archivo del Equilibrio');
   assert.equal(manifest.short_name, 'AURION');
@@ -111,7 +111,7 @@ test('el service worker solo referencia recursos existentes para la versión nue
   const refs = [...sw.matchAll(/"(\.\/[^" ]+)"/g)].map(match => match[1]);
   const missing = refs.filter(ref => !fs.existsSync(path.join(root, ref.replace(/^\.\//, ''))));
   assert.deepEqual(missing, []);
-  assert.match(sw, /aurion-archive-v25v-spanish-ui-20261129b/);
+  assert.match(sw, /aurion-archive-v275-spanish-ui-20261130b-network-atlas-r1/);
 });
 
 
