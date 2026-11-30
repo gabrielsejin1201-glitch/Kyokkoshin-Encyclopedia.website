@@ -1,0 +1,81 @@
+/* AURION V2.5V — galería administrable, texto justificado y avisos neutrales */
+#pageContainer p,
+#pageContainer li,
+#modalBody p,
+#modalBody li,
+#pageContainer .article-body,
+#pageContainer .page-description,
+#pageContainer .detail-cell p,
+#pageContainer .archive-art-caption,
+#pageContainer .asset-card-info p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+#pageContainer h1,#pageContainer h2,#pageContainer h3,#pageContainer h4,
+#pageContainer .micro-label,#pageContainer label,#pageContainer button,
+#pageContainer summary,#pageContainer .empty-state {
+  text-align: initial;
+  hyphens: none;
+}
+/* Información documental sin apariencia de alerta amarilla. */
+#pageContainer .note-box,
+#pageContainer .note-box.manual-warning {
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--line2);
+  border-radius: 8px;
+  background: rgba(255,255,255,.025);
+  color: var(--soft);
+}
+#pageContainer .note-box p { color: inherit; }
+/* Mantener el resaltado amarillo únicamente en estados que realmente están pendientes. */
+#pageContainer .status-pill.pending,
+#pageContainer .pending-stamp,
+#pageContainer [data-status="Pendiente"] { color: var(--gold); }
+.gallery-admin-actions {
+  display:flex; flex-wrap:wrap; gap:6px; padding:8px 9px;
+  border-top:1px solid var(--line); background:rgba(255,255,255,.018);
+}
+.gallery-admin-actions .btn { font-size:9px; padding:7px 9px; }
+.portrait-gallery-card { display:flex; flex-direction:column; min-width:0; }
+.portrait-gallery-open {
+  display:flex; align-items:stretch; width:100%; min-width:0; min-height:145px;
+  padding:0; overflow:hidden; text-align:left; border:0; background:transparent; color:inherit;
+}
+.portrait-gallery-open .portrait-gallery-art { flex:0 0 42%; }
+.portrait-gallery-open .portrait-gallery-caption { flex:1; }
+.archive-art-item,.media-admin-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.archive-art-item .archive-art-card { border:0; border-radius:0; }
+.media-admin-card { display:flex; flex-direction:column; }
+.media-admin-card .media-card { width:100%; border:0; border-radius:0; }
+.gallery-trash {
+  margin:16px 0 24px; padding:12px 14px; border:1px solid var(--line);
+  border-radius:10px; background:var(--panel);
+}
+.gallery-trash summary { cursor:pointer; color:var(--soft); font-weight:600; }
+.gallery-trash-list { display:grid; gap:7px; margin-top:12px; }
+.gallery-trash-list>div { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px; border:1px solid var(--line); border-radius:7px; }
+.gallery-trash-list>div span { min-width:0; overflow-wrap:anywhere; }
+#galleryEditForm,#remoteImageEditForm { display:grid; gap:12px; }
+#galleryEditForm .field,#remoteImageEditForm .field { min-width:0; }
+#galleryEditForm .modal-footer,#remoteImageEditForm .modal-footer { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top:6px; }
+@media(max-width:560px) {
+  .gallery-admin-actions .btn { flex:1 1 auto; }
+  .gallery-trash-list>div { align-items:stretch; flex-direction:column; }
+  .portrait-gallery-open { min-height:125px; }
+}
+
+/* Avisos de contexto en gris; los estados de error reales conservan su alerta. */
+#pageContainer .assistant-warning.warning,
+#pageContainer .l6-notice,
+#pageContainer .l6-caution,
+#pageContainer .l8-warning,
+#pageContainer .callout {
+  border-color: var(--line);
+  border-left-color: var(--line2);
+  background: rgba(255,255,255,.025);
+  color: var(--soft);
+}
+#pageContainer .assistant-warning.error,
+#pageContainer [role="alert"].error,
+#pageContainer .error-state { border-color: rgba(191,104,104,.4); background: rgba(191,104,104,.06); }

@@ -1,0 +1,26 @@
+AURION V2.5V — ACTUALIZACIÓN DE GALERÍA, TEXTO Y AVISOS
+
+CAMBIOS
+- Retira de la interfaz las etiquetas de sincronización que muestran LOCAL. Los estados PENDIENTE se conservan.
+- Mantiene visibles las alertas de error real. Los avisos informativos y recuadros de nota pasan a un estilo neutro, sin resaltado amarillo.
+- Justifica los párrafos, listas descriptivas y textos de lectura al estilo de Word. Títulos, botones y etiquetas mantienen su alineación natural.
+- Añade controles de administración a retratos, ilustraciones vectoriales e imágenes históricas de la galería.
+- Permite cambiar título y descripción, y reemplazar una imagen por un archivo nuevo (máximo 15 MB).
+- Permite retirar imágenes de la galería integrada y recuperarlas desde «Imágenes eliminadas».
+- Permite editar y retirar enlaces de imágenes externas. Estos enlaces externos se guardan en el navegador del administrador; retirarlos no borra la imagen de su sitio de origen.
+- Añade reemplazo de archivo a las imágenes de la Biblioteca compartida y conserva sus controles de archivado y restauración.
+- Las ediciones de la galería integrada se guardan en Supabase para que se reflejen también a los visitantes.
+
+INSTALACIÓN
+1. Descomprime este ZIP en la raíz del repositorio de GitHub, conservando la estructura.
+2. Reemplaza app.js, index.html, supabase-bridge.js y sw.js.
+3. Agrega aurion-gallery-admin.css.
+4. Haz Commit changes en la rama main y espera la publicación de GitHub Pages.
+5. Abre la web y recarga con Ctrl+F5.
+
+REQUISITOS Y ALCANCE
+- Para editar, reemplazar o retirar imágenes de la galería integrada debes iniciar sesión con la cuenta administradora de AURION y tener Supabase conectado.
+- No requiere una migración SQL adicional: reutiliza archive_sections, archive_media y el bucket archive-media existentes.
+- La retirada de imágenes integradas es reversible: se ocultan y quedan en «Imágenes eliminadas» para restaurarlas.
+- En la Biblioteca compartida, archivar un recurso también permite restaurarlo. Al reemplazar un archivo de un recurso compartido, el objeto anterior de Storage se elimina después de que la actualización del registro se completa correctamente.
+- No se borran los archivos de los sitios externos enlazados; quitar uno solo elimina su ficha local de la galería del administrador.

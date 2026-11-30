@@ -76,6 +76,20 @@
   async function archiveMediaFolder(id){const c=await requireAdmin();const {error}=await c.from('archive_media_folders').update({is_deleted:true,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);if(error)throw error;mediaFoldersCache=mediaFoldersCache.filter(x=>x.id!==id);return true;}
   async function restoreMediaFolder(id){const c=await requireAdmin();const {error}=await c.from('archive_media_folders').update({is_deleted:false,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);if(error)throw error;return true;}
   async function updateMedia(id,patch={}){const c=await requireAdmin();const allowed={title:String(patch.title||'').trim(),category:String(patch.category||'Recurso'),description:String(patch.description||''),creator:String(patch.creator||''),license:String(patch.license||''),is_published:true,updated_at:new Date().toISOString(),updated_by:currentSession.user.id};if(Object.prototype.hasOwnProperty.call(patch,'folderId'))allowed.folder_id=patch.folderId||null;if(!allowed.title)throw new Error('El título del recurso no puede quedar vacío.');let result=await c.from('archive_media').update(allowed).eq('id',id);if(result.error&&Object.prototype.hasOwnProperty.call(allowed,'folder_id')&&/folder_id|column .* does not exist|schema cache/i.test(String(result.error.message||''))){delete allowed.folder_id;if(patch.folderId)throw new Error('Ejecuta supabase/migration_v25_media_folders.sql para guardar carpetas compartidas.');result=await c.from('archive_media').update(allowed).eq('id',id);}if(result.error)throw result.error;return true;}
+  async function replaceMediaFile(id,file){
+    const c=await requireAdmin();
+    if(!file?.type?.startsWith('image/'))throw new Error('Selecciona un archivo de imagen válido.');
+    if(file.size>15*1024*1024)throw new Error('La imagen supera el límite de 15 MB.');
+    const {data:old,error:readError}=await c.from('archive_media').select('storage_path').eq('id',id).single();if(readError)throw readError;
+    const safeName=String(file.name||'imagen').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]+/g,'-').slice(-100);
+    const path=`${currentSession.user.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safeName}`;
+    const {error:uploadError}=await c.storage.from('archive-media').upload(path,file,{contentType:file.type,upsert:false,cacheControl:'3600'});if(uploadError)throw uploadError;
+    const {data:publicData}=c.storage.from('archive-media').getPublicUrl(path);
+    const {error:updateError}=await c.from('archive_media').update({storage_path:path,public_url:publicData.publicUrl,file_name:file.name,mime_type:file.type,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);
+    if(updateError){await c.storage.from('archive-media').remove([path]);throw updateError;}
+    if(old?.storage_path){const {error:removeError}=await c.storage.from('archive-media').remove([old.storage_path]);if(removeError)console.warn('La imagen anterior no se pudo retirar del almacenamiento.',removeError);}
+    return {public_url:publicData.publicUrl,storage_path:path};
+  }
   async function archiveMedia(id){const c=await requireAdmin();const {error}=await c.from('archive_media').update({is_deleted:true,is_published:false,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);if(error)throw error;return true;}
   async function restoreMedia(id){const c=await requireAdmin();const {error}=await c.from('archive_media').update({is_deleted:false,is_published:true,updated_at:new Date().toISOString(),updated_by:currentSession.user.id}).eq('id',id);if(error)throw error;return true;}
   async function fetchRecords(){const c=await ensureClient();if(!c)return [];const {data,error}=await c.from('archive_records').select('*').order('updated_at',{ascending:false});if(error)throw error;return data||[];}
@@ -110,7 +124,7 @@
     const title=escapeHtml(item.title||item.file_name||'Recurso'),description=escapeHtml(item.description||''),url=escapeAttr(item.public_url||''),type=String(item.mime_type||''),admin=isAdmin();
     const folderName=item.folder_id?mediaFolderPath(item.folder_id):'Sin carpeta';
     const folderEditor=mediaFoldersCache.filter(f=>!f.is_deleted).sort((a,b)=>a.name.localeCompare(b.name,'es')).map(f=>`<option value="${escapeAttr(f.id)}" ${item.folder_id===f.id?'selected':''}>${escapeHtml(mediaFolderPath(f.id))}</option>`).join('');
-    const editor=admin?`<details class="cloud-media-edit"><summary>Editar metadatos</summary><form data-cloud-media-edit="${escapeAttr(item.id)}"><label>Título<input class="field-input" name="title" maxlength=180 required value="${title}"></label><label>Categoría<input class="field-input" name="category" value="${escapeHtml(item.category||'Recurso')}"></label><label>Descripción<textarea class="field-area" name="description" rows=2>${description}</textarea></label><label>Carpeta independiente<select class="field-input" name="folderId"><option value="">Sin carpeta</option>${folderEditor}</select></label><label>Autor / procedencia<input class="field-input" name="creator" value="${escapeHtml(item.creator||'')}"></label><label>Licencia<input class="field-input" name="license" value="${escapeHtml(item.license||'')}"></label><p class="field-help">Los metadatos y la carpeta se publican para todos los visitantes.</p><button class="btn primary" type="submit">Guardar metadatos</button></form></details>`:'';
+    const editor=admin?`<details class="cloud-media-edit"><summary>Editar metadatos</summary><form data-cloud-media-edit="${escapeAttr(item.id)}"><label>Título<input class="field-input" name="title" maxlength=180 required value="${title}"></label><label>Categoría<input class="field-input" name="category" value="${escapeHtml(item.category||'Recurso')}"></label><label>Descripción<textarea class="field-area" name="description" rows=2>${description}</textarea></label><label>Carpeta independiente<select class="field-input" name="folderId"><option value="">Sin carpeta</option>${folderEditor}</select></label><label>Autor / procedencia<input class="field-input" name="creator" value="${escapeHtml(item.creator||'')}"></label><label>Licencia<input class="field-input" name="license" value="${escapeHtml(item.license||'')}"></label>${type.startsWith('image/')?'<label>Reemplazar imagen<input class="field-input" name="replacementFile" type="file" accept="image/*"></label>':''}<p class="field-help">Los metadatos, la carpeta y el reemplazo de imagen se publican para todos los visitantes.</p><button class="btn primary" type="submit">Guardar cambios</button></form></details>`:'';
     const state=item.is_deleted?'<span class="ue-type-tag">EN PAPELERA</span>':'';
     const actions=admin?(item.is_deleted?`<button class="btn" data-cloud-media-restore="${escapeAttr(item.id)}">Restaurar recurso</button>`:`<button class="btn danger" data-cloud-media-archive="${escapeAttr(item.id)}">Archivar recurso</button>`):'';
     const footer=`<figcaption class="asset-card-info">${state}<h3>${title}</h3><p>${description}</p><small>${escapeHtml(item.category||'Recurso')} · ${escapeHtml(item.creator||'')} · ${escapeHtml(item.license||'')}</small><small class="asset-folder-label">📁 ${escapeHtml(folderName)}</small>${editor}<div class="cloud-media-actions">${actions}</div></figcaption>`;
@@ -130,7 +144,7 @@
     const withFolder=item=>({...item,folder_name:item.folder_id?mediaFolderPath(item.folder_id):'Sin carpeta'});
     const gallery=document.querySelector('#cloudMediaGallery');
     if(page==='multimedia'&&gallery){
-      const items=(isAdmin()?media:publicItems).map(withFolder);
+      const items=(isAdmin()?media:publicItems).filter(x=>x.category!=='Galería AURION'&&!String(x.description||'').startsWith('AURION_GALLERY_SLOT:')).map(withFolder);
       if(!items.length)gallery.innerHTML='<div class="empty-state">Todavía no hay archivos compartidos.</div>';
       else {
         const groups=new Map();
@@ -162,7 +176,7 @@
   }
   document.addEventListener('submit',async e=>{
     const form=e.target.closest('[data-cloud-media-edit]');if(!form)return;e.preventDefault();
-    try{await updateMedia(form.dataset.cloudMediaEdit,{title:form.elements.title.value,category:form.elements.category.value,description:form.elements.description.value,creator:form.elements.creator.value,license:form.elements.license.value,folderId:form.elements.folderId?.value||null});window.ArchiveApp?.notify?.('Recurso actualizado','Los metadatos se sincronizaron con Supabase.');await window.ArchiveApp?.syncCloudPublic?.();}
+    try{await updateMedia(form.dataset.cloudMediaEdit,{title:form.elements.title.value,category:form.elements.category.value,description:form.elements.description.value,creator:form.elements.creator.value,license:form.elements.license.value,folderId:form.elements.folderId?.value||null});const replacement=form.elements.replacementFile?.files?.[0];if(replacement)await replaceMediaFile(form.dataset.cloudMediaEdit,replacement);window.ArchiveApp?.notify?.('Recurso actualizado','Los metadatos y el archivo se sincronizaron con Supabase.');await window.ArchiveApp?.syncCloudPublic?.();}
     catch(err){window.ArchiveApp?.notify?.('No se pudo actualizar el recurso',err.message);}
   });
   document.addEventListener('click',async e=>{
@@ -172,5 +186,5 @@
     try{if(archive)await archiveMedia(id);else await restoreMedia(id);window.ArchiveApp?.notify?.(archive?'Recurso archivado':'Recurso restaurado','El archivo permanece en el almacenamiento y puede recuperarse.');await window.ArchiveApp?.syncCloudPublic?.();}
     catch(err){window.ArchiveApp?.notify?.('No se pudo cambiar el recurso',err.message);}
   });
-  window.ArchiveCloud={getConfig,isConfigured,isConnected,connectionInfo,isAdmin,configure,initialize,getSessionInfo,signIn,signOut,fetchContentEdits,saveContentEdit,fetchSections,saveSection,deleteSection,fetchMedia,fetchMediaFolders,saveMediaFolder,archiveMediaFolder,restoreMediaFolder,uploadMedia,updateMedia,archiveMedia,restoreMedia,fetchRecords,saveRecord,fetchRecordRevisions,fetchV2Relations,saveV2Relation,archiveV2Relation,restoreV2Relation,fetchV2Sources,saveV2Source,archiveV2Source,restoreV2Source,saveV2Snapshot,fetchV2Snapshots,subscribeRecords,renderPageMedia,invokeEditorialAssistant};
+  window.ArchiveCloud={getConfig,isConfigured,isConnected,connectionInfo,isAdmin,configure,initialize,getSessionInfo,signIn,signOut,fetchContentEdits,saveContentEdit,fetchSections,saveSection,deleteSection,fetchMedia,fetchMediaFolders,saveMediaFolder,archiveMediaFolder,restoreMediaFolder,uploadMedia,updateMedia,replaceMediaFile,archiveMedia,restoreMedia,fetchRecords,saveRecord,fetchRecordRevisions,fetchV2Relations,saveV2Relation,archiveV2Relation,restoreV2Relation,fetchV2Sources,saveV2Source,archiveV2Source,restoreV2Source,saveV2Snapshot,fetchV2Snapshots,subscribeRecords,renderPageMedia,invokeEditorialAssistant};
 })();

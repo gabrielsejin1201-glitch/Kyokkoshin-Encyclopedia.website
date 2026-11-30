@@ -1,4 +1,4 @@
-const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-compact-layout';
+const CACHE = 'aurion-archive-v25v-spanish-ui-20261129b-gallery-justify-admin';
 const CACHE_PREFIX = 'aurion-archive-';
 const ASSETS = [
   "./",
@@ -12,6 +12,7 @@ const ASSETS = [
   "./aurion-lote08.css",
   "./aurion-responsive-fix.css",
   "./aurion-compact-layout.css",
+  "./aurion-gallery-admin.css",
   "./archive-knowledge-v2.css",
   "./editorial-assistant.css",
   "./data.js",
