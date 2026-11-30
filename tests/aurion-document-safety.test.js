@@ -13,7 +13,7 @@ test('la versión visible nunca se coloca en el elemento raíz <html>', () => {
   assert.match(html, /<em\s+data-aurion-version>V3\.0\.0<\/em>/i);
 });
 
-test('la función de versión retira el atributo del root antes de seleccionar etiquetas visibles', () => {
+test('la función de versión protege el contenido completo del documento', () => {
   const source = read('aurion-v275.js');
   const start = source.indexOf('function setVersionStamp()');
   const end = source.indexOf('\n  }', start) + 4;
@@ -25,26 +25,31 @@ test('la función de versión retira el atributo del root antes de seleccionar e
   assert.match(block, /root\.dataset\.aurionBuild='3\.0\.0'/);
 });
 
-test('el visor anatómico volumétrico se carga después del módulo anatómico anterior', () => {
+test('el atlas 3D nuevo se carga después de los scripts clásicos y del import map', () => {
   const html = read('index.html');
-  const legacy = html.indexOf('<script src="atlas-anatomico-expansion.js"></script>');
-  const mesh = html.indexOf('<script src="aurion-3d-model.js"></script>');
-  assert.ok(legacy >= 0 && mesh > legacy, 'el visor WebGL debe sobrescribir la vista SVG anterior');
-  assert.match(html, /href="aurion-3d-model\.css"/);
+  const importMap = html.indexOf('<script type="importmap">');
+  const classicEnd = html.indexOf('<script src="aurion-v275.js"></script>');
+  const atlasModule = html.indexOf('<script type="module" src="aurion-anatomy-atlas.js"></script>');
+  const plusModule = html.indexOf('<script type="module" src="aurion-anatomy-atlas-plus.js"></script>');
+  assert.ok(importMap >= 0, 'falta el import map de Three.js');
+  assert.ok(classicEnd >= 0 && atlasModule > classicEnd, 'el módulo 3D debe ejecutarse tras los scripts clásicos');
+  assert.ok(plusModule > atlasModule, 'la ampliación debe cargar después del módulo 3D principal');
+  assert.match(html, /href="aurion-anatomy-atlas\.css"/);
+  assert.match(html, /href="aurion-anatomy-atlas-plus\.css"/);
 });
 
-test('service worker precarga visor, estilos y archivos 3D locales', () => {
+test('el service worker precarga todos los archivos locales del atlas ampliado', () => {
   const sw = read('sw.js');
   for (const item of [
-    './aurion-3d-model.js',
-    './aurion-3d-model.css',
-    './assets/models/aurion-anatomia-energia.json',
-    './assets/models/aurion-anatomia-energia.glb'
+    './aurion-anatomy-atlas.js', './aurion-anatomy-atlas.css',
+    './aurion-anatomy-atlas-plus.js', './aurion-anatomy-atlas-plus.css',
+    './aurion-3d-model.js', './aurion-3d-model.css',
+    './assets/models/aurion-anatomia-energia.json', './assets/models/aurion-anatomia-energia.glb'
   ]) assert.ok(sw.includes(item), `falta precargar ${item}`);
-  assert.match(sw, /aurion-archive-v30-anatomy-volume-r6-dom-guard/);
+  assert.match(sw, /aurion-archive-v30-anatomy-complete-r7/);
 });
 
-test('la integración mantiene AURION en V3.0.0', () => {
+test('la integración conserva la versión pública V3.0.0', () => {
   assert.match(read('index.html'), /V3\.0\.0/);
   assert.match(read('VERSION.txt'), /Versión visible: V3\.0\.0/);
   assert.match(read('manifest.webmanifest'), /"version":\s*"3\.0\.0"/);
