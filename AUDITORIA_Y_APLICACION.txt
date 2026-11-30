@@ -1,0 +1,68 @@
+AURION V2.5V — AUDITORÍA Y PARCHE DE CONEXIÓN SUPABASE
+Fecha: 29-11-2026
+
+RESULTADO DEL ANÁLISIS DEL ZIP
+- Se revisaron los archivos de conexión, las migraciones SQL, el HTML de carga, el puente Supabase, el gestor multimedia y el Service Worker.
+- Comprobación sintáctica: todos los archivos JavaScript del proyecto pasan `node --check`.
+- Pruebas automatizadas del proyecto original: 144 correctas, 0 fallidas.
+- Las referencias locales de CSS, JS, iconos y manifest desde index.html existen en el ZIP.
+- La estructura SQL contiene las tablas, políticas RLS y bucket archive-media requeridos por el puente.
+
+HALLAZGO PRINCIPAL
+El ZIP recibido NO contiene `aurion-public-supabase.js` ni carga esa configuración antes de `supabase-bridge.js`.
+Por eso, una pestaña privada o un visitante nuevo no recibe la configuración que antes se guardaba en localStorage del navegador del propietario. El puente Supabase sí está preparado; lo que falta en esta copia del proyecto es la configuración pública de arranque.
+
+ARCHIVOS DE ESTE PARCHE
+1. `aurion-public-supabase.js` — archivo nuevo. Coloca la URL del proyecto y la clave pública publishable en el almacenamiento local del navegador visitante. No contiene service_role ni una clave secreta.
+2. `index.html` — reemplaza el archivo de la misma ruta. El único cambio funcional es cargar el archivo nuevo justo antes de `supabase-bridge.js`.
+3. `sw.js` — reemplaza el archivo de la misma ruta. Añade el archivo nuevo a la precarga del Service Worker; conserva el identificador de caché existente.
+4. Este informe.
+
+CÓMO APLICARLO SIN TOCAR LOS DEMÁS ARCHIVOS
+1. Haz una copia de seguridad del proyecto actual.
+2. Descomprime este ZIP de parche.
+3. Copia `aurion-public-supabase.js` a la raíz de AURION (junto a `index.html`).
+4. Reemplaza únicamente `index.html` y `sw.js` por los incluidos aquí.
+5. No reemplaces `app.js`, `supabase-bridge.js`, `asset-manager.js`, `data.js` ni los demás archivos.
+6. Sube esos tres archivos a la raíz de la rama publicada de GitHub Pages.
+7. Abre la web en una ventana privada y recarga con Ctrl+F5. La galería pública debería cargar los medios publicados sin que el visitante inicie sesión.
+
+IMPORTANTE SOBRE EL REPOSITORIO ACTUAL
+Este parche corresponde exactamente al ZIP que se analizó. Si el repositorio publicado ya contiene `aurion-public-supabase.js` y el `<script>` antes de `supabase-bridge.js` por la corrección aplicada anteriormente, no dupliques la etiqueta ni reemplaces esos archivos sin comparar. La copia ZIP recibida parece ser anterior a esa corrección.
+
+ORDEN SQL Y ELEMENTOS QUE NO DEBES REPETIR
+El orden documentado es:
+1. `supabase/schema.sql`
+2. `supabase/migration_universal_editor.sql`
+3. `supabase/migration_v2_registry_realtime.sql`
+4. `supabase/migration_v2_complete_ledger.sql`
+5. Crear el usuario propietario en Authentication y copiar su UUID.
+6. Sustituir `REPLACE_WITH_OWNER_UUID` y ejecutar `supabase/migration_single_owner_public_read.sql`.
+7. `supabase/migration_v3_ai_guardrails.sql` solo si ya decidiste conservar las tablas de control de IA.
+
+En tu caso ya habías indicado que ejecutaste las migraciones necesarias. No las vuelvas a ejecutar por este parche.
+`supabase/migrations/20261129_ai_usage_guardrails.sql` es una copia idéntica de `migration_v3_ai_guardrails.sql`; no ejecutes ambas.
+`supabase/config.toml` es configuración TOML para Supabase CLI, no es SQL y no se pega en SQL Editor.
+La Edge Function `supabase/functions/editorial-assistant/index.ts` no debe desplegarse ahora: la IA sigue desactivada y el presupuesto autorizado es 0 COP. No añadas claves de proveedor.
+
+CÓMO SUBIR Y COMPARTIR IMÁGENES
+- En AURION abre `Mis archivos y recursos`.
+- Selecciona el archivo, completa título/categoría/destino y marca expresamente `Quiero compartir estos recursos con los visitantes`.
+- Guarda. Después, con la sesión propietaria activa, usa `Sincronizar cambios locales` en el panel de administración.
+- La ficha aparece en `Biblioteca multimedia` / `Biblioteca compartida`.
+- En la galería ya existen controles para editar título, categoría, descripción, autor y licencia, además de archivar y restaurar.
+
+LÍMITE DE BORRADO
+El botón actual de la galería dice `Archivar recurso`: oculta la ficha y permite restaurarla, pero NO elimina el objeto del bucket Storage. Es intencionalmente recuperable. No confundas archivar con borrar permanentemente. El bucket `archive-media` es público; una URL directa puede seguir funcionando incluso después de archivar la ficha. No subas archivos privados o sensibles.
+
+COMPROBACIONES MANUALES QUE AÚN DEPENDEN DE TU CUENTA
+- Confirmar en Supabase → Authentication → Users que existe el usuario propietario.
+- Confirmar que `archive_admins` contiene exactamente ese UUID.
+- En `Modificar enciclopedia → Sincronización compartida · Supabase`, comprobar que la sesión se reconoce como administradora.
+- Probar en incógnito que la galería carga imágenes públicas.
+- Subir una imagen no confidencial de prueba y comprobar que aparece en incógnito.
+- Archivar esa imagen y comprobar que desaparece de la galería; restaurarla para comprobar la recuperación.
+- La auditoría estática no puede entrar a tu proyecto Supabase ni verificar el estado real de tus políticas, usuario o Storage.
+
+SEGURIDAD
+La clave incluida es una clave pública publishable destinada al navegador. Nunca pongas `service_role`, `sb_secret_...`, contraseñas ni claves privadas en HTML, JavaScript o GitHub.
