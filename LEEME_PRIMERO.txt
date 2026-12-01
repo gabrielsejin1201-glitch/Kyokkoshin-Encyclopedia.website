@@ -1,23 +1,23 @@
-AURION — PRIMERA TANDA
-Laboratorio anatómico + simulador cosmológico
+# AURION — Atlas anatómico 3D integrado
 
-INSTALACIÓN SIMPLE
-1. Descomprime la carpeta AURION_primera_tanda dentro de la carpeta principal del proyecto, al mismo nivel que index.html.
-2. Haz doble clic en INSTALAR_AURION.bat.
-3. Cuando termine, recarga AURION con Ctrl + F5.
+## Qué incorpora
+- Conecta `aurion-module-expansions.js` y su CSS al atlas ya existente.
+- Añade los tres modelos GLB del Release al navegador anatómico existente.
+- Convierte el apartado **Esencia del alma** en una escena 3D interactiva.
+- Añade una consola de **Control de energía** con intensidad, velocidad, pausa y reinicio.
+- Mantiene separada la anatomía humana real del sistema energético ficticio de AURION.
+- Añade los nuevos recursos al service worker y renueva la caché.
+- No altera los bloques decorativos finales ni los datos del archivo.
 
-El instalador copia los dos módulos nuevos, conecta sus archivos en index.html y renueva el caché de sw.js. También crea copias de seguridad automáticas de index.html y sw.js. No reemplaza app.js, datos, permisos, migraciones SQL ni módulos existentes.
+## Instalación
+1. Descomprime esta carpeta.
+2. Copia la carpeta `AURION_atlas_3D_integrado` dentro de la carpeta raíz del proyecto, al mismo nivel que `index.html` y `sw.js`.
+3. Ejecuta `INSTALAR_AURION.bat`.
+4. Abre el proyecto y recarga con `Ctrl + F5`.
 
-IMPORTANTE SOBRE LA ACTUALIZACIÓN
-Esto actualiza inmediatamente la copia del proyecto donde colocaste la carpeta. Para que la versión pública también cambie, el hosting debe recibir los archivos modificados. Cuando el hosting publique esa copia, basta recargar AURION; no necesitas instalar ninguna aplicación adicional.
+El instalador crea respaldos automáticos de `index.html` y `sw.js`.
 
-QUÉ INCLUYE
-- Explorador de 11 sistemas, 12 órganos, 5 tejidos y 6 recorridos funcionales.
-- Fichas informativas en bloques cuadrados.
-- Apartado independiente para esencia del alma, núcleo y flujo energético (conceptos ficticios de AURION).
-- Visor GLB separado con carga bajo demanda para Skeletal.glb, Muscular.glb y Nervous.glb.
-- Simulador cosmológico con nueve nodos, estados documentales, siete fuerzas primordiales y controles de visualización.
+## Importante
+Esto actualiza los archivos del proyecto local. Para que el sitio público cambie, los archivos modificados deben llegar al repositorio/hosting y desplegarse. El instalador no publica por sí solo en GitHub Pages.
 
-Los bloques decorativos del final de las páginas existentes no reciben estilos globales ni se convierten en cuadrados.
-
-El modelo Nervous.glb pesa aproximadamente 84,6 MB y solo se descarga cuando se pulsa su botón de carga.
+El núcleo de Esencia del alma es una representación conceptual ficticia, no una afirmación científica sobre el cuerpo humano. Los modelos anatómicos se mantienen como recursos educativos y no sirven para diagnóstico.

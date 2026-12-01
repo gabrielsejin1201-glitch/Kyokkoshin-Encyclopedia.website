@@ -1,0 +1,30 @@
+/* AURION · Soul Core 3D / visualización conceptual */
+.aurion-anatomy3d-page .aal3d-experience{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:12px;align-items:stretch}
+.aurion-anatomy3d-page .aal3d-stage{position:relative;min-height:430px;overflow:hidden;border:1px solid rgba(157,190,226,.2);border-radius:13px;background:radial-gradient(ellipse at 50% 44%,#14243a 0%,#091321 48%,#040810 100%);box-shadow:inset 0 0 80px rgba(66,126,190,.08)}
+.aurion-anatomy3d-page .aal3d-stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.26;background-image:linear-gradient(rgba(180,210,245,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(180,210,245,.07) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 95%)}
+.aurion-anatomy3d-page [data-aal3d-canvas]{position:relative;z-index:1;display:block;width:100%;height:430px;touch-action:none;cursor:grab;outline:none}
+.aurion-anatomy3d-page [data-aal3d-canvas]:active{cursor:grabbing}
+.aurion-anatomy3d-page .aal3d-hud,.aurion-anatomy3d-page .aal3d-stage-foot{position:absolute;z-index:2;left:15px;right:15px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;color:#b9cce2;font:8px var(--mono,'DM Mono',monospace);letter-spacing:.13em}
+.aurion-anatomy3d-page .aal3d-hud{top:14px}.aurion-anatomy3d-page .aal3d-stage-foot{bottom:14px;color:#849ab4}
+.aurion-anatomy3d-page .aal3d-reticle{position:absolute;z-index:2;left:50%;top:50%;width:170px;height:170px;border:1px solid rgba(179,210,245,.1);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.aurion-anatomy3d-page .aal3d-console{display:flex;flex-direction:column;gap:13px;padding:17px;border:1px solid rgba(157,190,226,.18);border-radius:12px;background:linear-gradient(155deg,rgba(22,34,50,.92),rgba(5,11,19,.98))}
+.aurion-anatomy3d-page .aal3d-console h3{margin:0;color:#eef5ff;font:600 18px var(--display,'Space Grotesk',sans-serif)}
+.aurion-anatomy3d-page .aal3d-console>p{margin:0;color:#aabbd0;font-size:10px;line-height:1.7}
+.aurion-anatomy3d-page .aal3d-slider{display:grid;gap:8px;color:#cbd8e8;font-size:10px}
+.aurion-anatomy3d-page .aal3d-slider span{display:flex;justify-content:space-between;gap:8px}
+.aurion-anatomy3d-page .aal3d-slider output{color:#e5d3a5;font-family:var(--mono,'DM Mono',monospace)}
+.aurion-anatomy3d-page .aal3d-slider input{width:100%;accent-color:#a9cfff}
+.aurion-anatomy3d-page .aal3d-actions{display:grid;gap:7px;margin-top:3px}
+.aurion-anatomy3d-page .aal3d-actions button{padding:10px;border:1px solid rgba(173,203,238,.23);border-radius:7px;background:rgba(160,195,235,.07);color:#e8f2ff;font:9px var(--mono,'DM Mono',monospace);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.aurion-anatomy3d-page .aal3d-actions button:hover:not(:disabled){background:rgba(160,195,235,.16);border-color:rgba(195,220,250,.55);transform:translateY(-1px)}
+.aurion-anatomy3d-page .aal3d-actions button:disabled{opacity:.42;cursor:not-allowed}
+.aurion-anatomy3d-page .aal3d-telemetry{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
+.aurion-anatomy3d-page .aal3d-telemetry>div{display:grid;gap:5px;padding:9px;border:1px solid rgba(173,203,238,.14);border-radius:7px;background:rgba(0,0,0,.16)}
+.aurion-anatomy3d-page .aal3d-telemetry small{color:#8199b5;font:7px var(--mono,'DM Mono',monospace);letter-spacing:.12em}
+.aurion-anatomy3d-page .aal3d-telemetry b{color:#dce9f8;font-size:9px}
+.aurion-anatomy3d-page .aal3d-concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.aurion-anatomy3d-page .aal3d-concepts article{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:auto;padding:14px;border:1px solid rgba(157,190,226,.17);border-radius:10px;background:linear-gradient(145deg,rgba(22,34,50,.82),rgba(6,12,20,.94))}
+.aurion-anatomy3d-page .aal3d-concepts b{color:#e8f1fc;font:600 12px var(--display,'Space Grotesk',sans-serif)}
+.aurion-anatomy3d-page .aal3d-concepts p{margin:8px 0 0;color:#aabbd0;font-size:9px;line-height:1.65}
+@media(max-width:900px){.aurion-anatomy3d-page .aal3d-experience{grid-template-columns:1fr}.aurion-anatomy3d-page .aal3d-stage{min-height:350px}.aurion-anatomy3d-page [data-aal3d-canvas]{height:350px}.aurion-anatomy3d-page .aal3d-console{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.aurion-anatomy3d-page .aal3d-console>.aal-kicker,.aurion-anatomy3d-page .aal3d-console h3,.aurion-anatomy3d-page .aal3d-console>p,.aurion-anatomy3d-page .aal3d-actions,.aurion-anatomy3d-page .aal3d-telemetry{grid-column:1/-1}}
+@media(max-width:560px){.aurion-anatomy3d-page .aal3d-stage{min-height:300px}.aurion-anatomy3d-page [data-aal3d-canvas]{height:300px}.aurion-anatomy3d-page .aal3d-console{grid-template-columns:1fr}.aurion-anatomy3d-page .aal3d-concepts{grid-template-columns:1fr}.aurion-anatomy3d-page .aal3d-concepts article{aspect-ratio:auto;min-height:125px}}

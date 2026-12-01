@@ -1,72 +1,54 @@
-$ErrorActionPreference = 'Stop'
-$packageRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$projectRoot = Split-Path -Parent $packageRoot
-
-if (-not (Test-Path (Join-Path $projectRoot 'index.html'))) {
-    if (Test-Path (Join-Path $packageRoot 'index.html')) { $projectRoot = $packageRoot }
-    else { throw 'Coloca la carpeta AURION_primera_tanda dentro de la carpeta principal del proyecto, junto a index.html.' }
+﻿$ErrorActionPreference = "Stop"
+$Project = (Get-Location).Path
+$Index = Join-Path $Project "index.html"
+$SW = Join-Path $Project "sw.js"
+if (!(Test-Path $Index) -or !(Test-Path $SW)) {
+  Write-Host "ERROR: coloca esta carpeta en la raiz del proyecto AURION, junto a index.html y sw.js." -ForegroundColor Red
+  Read-Host "Presiona Enter para salir"; exit 1
 }
-
-$indexPath = Join-Path $projectRoot 'index.html'
-$swPath = Join-Path $projectRoot 'sw.js'
-$jsSource = Join-Path $packageRoot 'aurion-module-expansions.js'
-$cssSource = Join-Path $packageRoot 'aurion-module-expansions.css'
-if (-not (Test-Path $jsSource) -or -not (Test-Path $cssSource)) { throw 'Faltan los archivos JS o CSS dentro de la carpeta del paquete.' }
-if (-not (Test-Path $swPath)) { throw 'No se encontró sw.js en la carpeta principal del proyecto.' }
-
-$index = [System.IO.File]::ReadAllText($indexPath, [System.Text.Encoding]::UTF8)
-$sw = [System.IO.File]::ReadAllText($swPath, [System.Text.Encoding]::UTF8)
-
-$required = @(
-    @{ Name = 'CSS base'; Text = '  <link rel="stylesheet" href="styles.css">'; Source = 'index' },
-    @{ Name = 'CSS del visor 3D'; Text = '  <link rel="stylesheet" href="aurion-3d-model.css">'; Source = 'index' },
-    @{ Name = 'JS de versión actual'; Text = '  <script src="aurion-v275.js"></script>'; Source = 'index' },
-    @{ Name = 'CSS del caché'; Text = '  "./aurion-3d-model.css",'; Source = 'sw' },
-    @{ Name = 'JS del caché'; Text = '  "./aurion-v275.js",'; Source = 'sw' }
-)
-foreach ($item in $required) {
-    $sourceText = if ($item.Source -eq 'index') { $index } else { $sw }
-    if (-not $sourceText.Contains($item.Text)) { throw "No se encontró el punto de integración '$($item.Name)'. No se modificó ningún archivo." }
+$Package = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Files = @("aurion-atlas-soul-3d.js","aurion-atlas-soul-3d.css")
+foreach ($File in $Files) {
+  Copy-Item (Join-Path $Package $File) (Join-Path $Project $File) -Force
 }
+$Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+Copy-Item $Index "$Index.backup-$Stamp"
+Copy-Item $SW "$SW.backup-$Stamp"
+$html = [IO.File]::ReadAllText($Index)
+if ($html -notmatch 'aurion-module-expansions\.css') {
+  $html = $html.Replace('<link rel="stylesheet" href="aurion-3d-model.css">', '<link rel="stylesheet" href="aurion-3d-model.css">' + "`r`n  " + '<link rel="stylesheet" href="aurion-module-expansions.css">')
+}
+if ($html -notmatch 'aurion-atlas-soul-3d\.css') {
+  $html = $html.Replace('<link rel="stylesheet" href="aurion-module-expansions.css">', '<link rel="stylesheet" href="aurion-module-expansions.css">' + "`r`n  " + '<link rel="stylesheet" href="aurion-atlas-soul-3d.css">')
+}
+if ($html -notmatch 'type="importmap"') {
+  $map = '<script type="importmap">' + "`r`n" +
+    '{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }' + "`r`n" +
+    '</script>' + "`r`n  "
+  $html = $html.Replace('  <script src="data.js"></script>', "  $map" + '<script src="data.js"></script>')
+}
+if ($html -notmatch 'aurion-module-expansions\.js') {
+  $html = $html.Replace('  <script src="aurion-v275.js"></script>', '  <script src="aurion-v275.js"></script>' + "`r`n  " + '<script src="aurion-module-expansions.js"></script>')
+}
+if ($html -notmatch 'aurion-atlas-soul-3d\.js') {
+  $html = $html.Replace('  <script src="aurion-module-expansions.js"></script>', '  <script src="aurion-module-expansions.js"></script>' + "`r`n  " + '<script src="aurion-atlas-soul-3d.js"></script>')
+}
+if ($html -notmatch 'aurion-module-expansions\.js' -or $html -notmatch 'aurion-atlas-soul-3d\.js' -or $html -notmatch 'aurion-atlas-soul-3d\.css') {
+  throw "No se pudo insertar todas las referencias en index.html. Se conservaron los respaldos."
+}
+[IO.File]::WriteAllText($Index, $html, [Text.UTF8Encoding]::new($false))
 
-$importMap = @'
-  <script type="importmap">
-    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
-  </script>
-'@
-if (-not $index.Contains('type="importmap"')) {
-    $index = $index.Replace('  <link rel="stylesheet" href="styles.css">', $importMap + "`r`n  <link rel=`"stylesheet`" href=`"styles.css`">")
+$sw = [IO.File]::ReadAllText($SW)
+$sw = [regex]::Replace($sw, "const CACHE = '([^']+)';", { param($m) "const CACHE = 'aurion-archive-v31-atlas-soul-3d';" }, 1)
+foreach ($asset in @('./aurion-module-expansions.js','./aurion-module-expansions.css','./aurion-atlas-soul-3d.js','./aurion-atlas-soul-3d.css')) {
+  if ($sw -notmatch [regex]::Escape($asset)) {
+    $sw = $sw.Replace('  "./aurion-3d-model.css",', '  "./aurion-3d-model.css",' + "`r`n  " + '"' + $asset + '",')
+  }
 }
-if (-not $index.Contains('aurion-module-expansions.css')) {
-    $index = $index.Replace('  <link rel="stylesheet" href="aurion-3d-model.css">', '  <link rel="stylesheet" href="aurion-3d-model.css">' + "`r`n" + '  <link rel="stylesheet" href="aurion-module-expansions.css">')
-}
-if (-not $index.Contains('aurion-module-expansions.js')) {
-    $index = $index.Replace('  <script src="aurion-v275.js"></script>', '  <script src="aurion-v275.js"></script>' + "`r`n" + '  <script src="aurion-module-expansions.js"></script>')
-}
-
-$newCache = "const CACHE = 'aurion-archive-v30-module-expansions-r7';"
-if (-not $sw.Contains($newCache)) {
-    $sw = [regex]::Replace($sw, "const CACHE = '[^']+';", $newCache, 1)
-}
-if (-not $sw.Contains('./aurion-module-expansions.css')) {
-    $sw = $sw.Replace('  "./aurion-3d-model.css",', '  "./aurion-3d-model.css",' + "`r`n" + '  "./aurion-module-expansions.css",')
-}
-if (-not $sw.Contains('./aurion-module-expansions.js')) {
-    $sw = $sw.Replace('  "./aurion-v275.js",', '  "./aurion-v275.js",' + "`r`n" + '  "./aurion-module-expansions.js",')
-}
-
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-Copy-Item $indexPath "$indexPath.$stamp.bak"
-Copy-Item $swPath "$swPath.$stamp.bak"
-Copy-Item $jsSource (Join-Path $projectRoot 'aurion-module-expansions.js') -Force
-Copy-Item $cssSource (Join-Path $projectRoot 'aurion-module-expansions.css') -Force
-$utf8 = New-Object System.Text.UTF8Encoding($false)
-[System.IO.File]::WriteAllText($indexPath, $index, $utf8)
-[System.IO.File]::WriteAllText($swPath, $sw, $utf8)
-
-Write-Host ''
-Write-Host 'AURION: primera tanda instalada en la carpeta del proyecto.' -ForegroundColor Green
-Write-Host 'Se conservaron copias de seguridad de index.html y sw.js.'
-Write-Host 'Archivos añadidos: aurion-module-expansions.js y aurion-module-expansions.css.'
-Write-Host 'Cierra y vuelve a abrir AURION o recarga la página con Ctrl+F5.'
-Write-Host 'La copia local queda actualizada; la versión pública cambia cuando el hosting recibe estos archivos.'
+[IO.File]::WriteAllText($SW, $sw, [Text.UTF8Encoding]::new($false))
+Write-Host ""
+Write-Host "AURION: atlas anatómico 3D integrado en los archivos locales." -ForegroundColor Green
+Write-Host "Se conectaron la biblioteca GLB, la extensión anatómica y el nuevo núcleo energético 3D."
+Write-Host "Respaldos creados: index.html.backup-$Stamp y sw.js.backup-$Stamp"
+Write-Host "Ahora publica/sincroniza estos cambios con tu hosting y recarga con Ctrl+F5."
+Read-Host "Presiona Enter para cerrar"
