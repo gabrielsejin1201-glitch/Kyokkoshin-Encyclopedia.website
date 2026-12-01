@@ -1,0 +1,19 @@
+AURION — PRIMERA TANDA
+Laboratorio anatómico + simulador cosmológico
+
+1. Descomprime AURION_primera_tanda dentro de la carpeta principal del proyecto, junto a index.html.
+2. Haz doble clic en INSTALAR_AURION.bat.
+3. Al terminar, recarga AURION con Ctrl + F5.
+
+El instalador integra los dos módulos, actualiza las referencias de carga y renueva el caché. Crea copias de seguridad de index.html y sw.js. No reemplaza app.js, los datos, las migraciones SQL ni los módulos existentes.
+
+La copia local queda actualizada al terminar. La versión pública cambiará cuando el hosting reciba los archivos actualizados; después solo tendrás que recargar la página.
+
+INCLUYE
+- 11 sistemas, 12 órganos, 5 tejidos y 6 recorridos funcionales.
+- Fichas principales en bloques cuadrados.
+- Esencia del alma, núcleo energético y flujo como apartado ficticio independiente.
+- Visor GLB bajo demanda para los modelos del Release.
+- Simulador cosmológico con nueve nodos y las siete fuerzas primordiales.
+
+Los bloques decorativos que ya están al final de las páginas conservan su formato rectangular. Nervous.glb no se precarga y solo se descarga si pulsas su botón.
